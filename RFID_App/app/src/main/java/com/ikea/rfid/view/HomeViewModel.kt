@@ -22,6 +22,7 @@ sealed interface HomeEvent {
     data class DestinationSelected(val destination: AppDestination) : HomeEvent
 }
 
+
 sealed interface HomeEffect {
     data class Navigate(val destination: AppDestination) : HomeEffect
 }
