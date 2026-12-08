@@ -12,6 +12,7 @@ import androidx.appcompat.widget.SwitchCompat
 import com.honeywell.rfidservice.rfid.BankInfo
 import com.honeywell.rfidservice.rfid.Gen2
 import com.honeywell.rfidservice.rfid.RfidReaderException
+import com.ikea.rfid.R
 
 class EditActivity : AppCompatActivity() {
     private val mApp: MyApplication = MyApplication.Companion.getInstance()
