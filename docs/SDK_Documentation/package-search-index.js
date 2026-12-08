@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.honeywell.rfidservice"},{"l":"com.honeywell.rfidservice.rfid"},{"l":"com.usb"}];updateSearchResults();
