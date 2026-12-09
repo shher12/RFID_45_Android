@@ -170,6 +170,7 @@
     <string name="settings_version_result">settings_version_result</string>
     <string name="settings_scenario_invalid_value">Invalid scenario value</string>
     <string name="settings_scenario_custom_edit">Custom Scenario</string>
+    <string name="settings_scenario_target_switch_interval_summary">Settings Scenario</string>
 
     <string-array name="settings_scan_mode_entries">
         <item>@string/normal_mode</item>
