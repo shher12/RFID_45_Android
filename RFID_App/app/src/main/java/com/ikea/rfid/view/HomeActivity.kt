@@ -31,6 +31,12 @@ class HomeActivity : ComponentActivity() {
             val readerConnected = app.readerConnected.collectAsStateWithLifecycle()
             val navController = rememberNavController()
 
+            LaunchedEffect(homeViewModel, readerConnected.value) {
+                homeViewModel.onEvent(
+                    HomeEvent.ReaderConnectionChanged(readerConnected.value)
+                )
+            }
+
             LaunchedEffect(homeViewModel, navController) {
                 homeViewModel.effects.collect { effect ->
                     when (effect) {
@@ -44,9 +50,11 @@ class HomeActivity : ComponentActivity() {
                     AppNavigation(
                         navController = navController,
                         homeState = state.value,
-                        isReaderConnected = readerConnected.value,
                         onDestinationSelected = { destination ->
                             homeViewModel.onEvent(HomeEvent.DestinationSelected(destination))
+                        },
+                        onReaderStatusClicked = {
+                            homeViewModel.onEvent(HomeEvent.ReaderStatusClicked)
                         }
                     )
                 }

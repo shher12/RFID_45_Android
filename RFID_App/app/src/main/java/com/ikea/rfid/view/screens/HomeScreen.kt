@@ -2,7 +2,7 @@ package com.ikea.rfid.view.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,12 +44,13 @@ private val Red = Color(0xFFC62828)
 fun HomeScreen(
     destinations: List<AppDestination>,
     isReaderConnected: Boolean,
-    onDestinationSelected: (AppDestination) -> Unit
+    onDestinationSelected: (AppDestination) -> Unit,
+    onReaderStatusClicked: () -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color(0xFFF7F9FC))
     ) {
         Row(
             modifier = Modifier
@@ -89,97 +90,93 @@ fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(14.dp))
             val statusColor = if (isReaderConnected) Green else Red
-            Row(
+            Surface(
+                onClick = onReaderStatusClicked,
+                enabled = !isReaderConnected,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(34.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (isReaderConnected) Color(0xFFE4F4E9) else Color(0xFFFCE8E8))
-                    .padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .height(38.dp),
+                shape = RoundedCornerShape(9.dp),
+                color = if (isReaderConnected) Color(0xFFE4F4E9) else Color(0xFFFCE8E8)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(19.dp)
-                        .clip(CircleShape)
-                        .background(statusColor),
-                    contentAlignment = Alignment.Center
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .size(19.dp)
+                            .clip(CircleShape)
+                            .background(statusColor),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (isReaderConnected) "✓" else "×",
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                     Text(
-                        text = if (isReaderConnected) "✓" else "×",
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
+                        text = if (isReaderConnected) "Reader connected" else "Reader disconnected · Tap to connect",
+                        modifier = Modifier.padding(start = 10.dp),
+                        color = statusColor,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
-                Text(
-                    text = if (isReaderConnected) "Reader connected" else "Reader disconnected",
-                    modifier = Modifier.padding(start = 10.dp),
-                    color = statusColor,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
             }
 
             Text(
                 text = "Choose an action",
-                modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+                modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
                 color = Navy,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
 
-            destinations.forEachIndexed { index, destination ->
-                val isWriteTag = destination == AppDestination.WriteTag
-                Surface(
-                    onClick = { onDestinationSelected(destination) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(68.dp)
-                        .then(
-                            if (isWriteTag) Modifier
-                            else Modifier.border(1.5.dp, Blue, RoundedCornerShape(9.dp))
-                        ),
-                    shape = RoundedCornerShape(9.dp),
-                    color = if (isWriteTag) Yellow else Color.White
+            destinations.chunked(2).forEach { rowDestinations ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        ActionIcon(
-                            destination = destination,
-                            modifier = Modifier.size(34.dp),
-                            color = Blue
-                        )
-                        Text(
-                            text = destination.title,
+                    rowDestinations.forEach { destination ->
+                        Surface(
+                            onClick = { onDestinationSelected(destination) },
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(start = 20.dp),
-                            color = Navy,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Canvas(modifier = Modifier.size(18.dp)) {
-                            val path = Path().apply {
-                                moveTo(size.width * 0.35f, size.height * 0.2f)
-                                lineTo(size.width * 0.7f, size.height * 0.5f)
-                                lineTo(size.width * 0.35f, size.height * 0.8f)
+                                .height(104.dp),
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color.White,
+                            shadowElevation = 2.dp
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(vertical = 12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                ActionIcon(
+                                    destination = destination,
+                                    modifier = Modifier.size(36.dp),
+                                    color = Blue
+                                )
+                                Text(
+                                    text = destination.title,
+                                    modifier = Modifier.padding(top = 8.dp),
+                                    color = Color(0xFF17243A),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
                             }
-                            drawPath(
-                                path = path,
-                                color = Blue,
-                                style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-                            )
                         }
                     }
+                    if (rowDestinations.size == 1) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
-                if (index < destinations.lastIndex) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                }
+                Spacer(modifier = Modifier.height(8.dp))
             }
 
             Spacer(modifier = Modifier.weight(1f))
@@ -223,57 +220,87 @@ private fun ActionIcon(
                 drawCircle(color, radius = width * 0.045f, center = Offset(width * 0.68f, height * 0.3f))
             }
             AppDestination.ValidateTag -> {
-                drawRoundRect(
-                    color = color,
-                    topLeft = Offset(width * 0.18f, height * 0.08f),
-                    size = Size(width * 0.53f, height * 0.82f),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(width * 0.04f),
-                    style = stroke
-                )
-                val foldedCorner = Path().apply {
-                    moveTo(width * 0.54f, height * 0.08f)
-                    lineTo(width * 0.54f, height * 0.3f)
-                    lineTo(width * 0.71f, height * 0.3f)
+                val shield = Path().apply {
+                    moveTo(width * 0.5f, height * 0.08f)
+                    lineTo(width * 0.88f, height * 0.22f)
+                    lineTo(width * 0.84f, height * 0.58f)
+                    quadraticTo(width * 0.78f, height * 0.82f, width * 0.5f, height * 0.94f)
+                    quadraticTo(width * 0.22f, height * 0.82f, width * 0.16f, height * 0.58f)
+                    lineTo(width * 0.12f, height * 0.22f)
+                    close()
                 }
-                drawPath(foldedCorner, color, style = stroke)
+                drawPath(shield, color, style = stroke)
                 val check = Path().apply {
-                    moveTo(width * 0.35f, height * 0.61f)
-                    lineTo(width * 0.47f, height * 0.73f)
-                    lineTo(width * 0.83f, height * 0.42f)
+                    moveTo(width * 0.3f, height * 0.5f)
+                    lineTo(width * 0.44f, height * 0.64f)
+                    lineTo(width * 0.72f, height * 0.35f)
                 }
                 drawPath(check, color, style = stroke)
             }
             AppDestination.SearchPalette -> {
+                repeat(3) { index ->
+                    val top = height * (0.12f + index * 0.25f)
+                    val layer = Path().apply {
+                        moveTo(width * 0.5f, top)
+                        lineTo(width * 0.9f, top + height * 0.18f)
+                        lineTo(width * 0.5f, top + height * 0.36f)
+                        lineTo(width * 0.1f, top + height * 0.18f)
+                        close()
+                    }
+                    drawPath(layer, color, style = stroke)
+                }
+            }
+            AppDestination.LocateTag -> {
+                val pin = Path().apply {
+                    moveTo(width * 0.5f, height * 0.92f)
+                    quadraticTo(width * 0.14f, height * 0.52f, width * 0.14f, height * 0.38f)
+                    arcTo(
+                        rect = androidx.compose.ui.geometry.Rect(
+                            width * 0.14f,
+                            height * 0.08f,
+                            width * 0.86f,
+                            height * 0.8f
+                        ),
+                        startAngleDegrees = 180f,
+                        sweepAngleDegrees = 180f,
+                        forceMoveTo = false
+                    )
+                    quadraticTo(width * 0.86f, height * 0.52f, width * 0.5f, height * 0.92f)
+                    close()
+                }
+                drawPath(pin, color, style = stroke)
                 drawCircle(
                     color = color,
-                    radius = width * 0.32f,
-                    center = Offset(width * 0.42f, height * 0.42f),
+                    radius = width * 0.1f,
+                    center = Offset(width * 0.5f, height * 0.38f),
                     style = stroke
-                )
-                drawLine(
-                    color,
-                    Offset(width * 0.65f, height * 0.65f),
-                    Offset(width * 0.91f, height * 0.91f),
-                    strokeWidth = stroke.width,
-                    cap = StrokeCap.Round
                 )
             }
             AppDestination.Settings -> {
-                drawCircle(
-                    color = color,
-                    radius = width * 0.37f,
-                    center = Offset(width * 0.5f, height * 0.5f),
-                    style = stroke
-                )
-                drawCircle(color, radius = width * 0.13f, center = Offset(width * 0.5f, height * 0.5f), style = stroke)
+                drawCircle(color, width * 0.34f, Offset(width * 0.5f, height * 0.5f), style = stroke)
+                drawCircle(color, width * 0.12f, Offset(width * 0.5f, height * 0.5f), style = stroke)
                 repeat(8) { index ->
                     val angle = Math.toRadians(index * 45.0)
-                    val innerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.37f
-                    val innerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.37f
+                    val innerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.36f
+                    val innerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.36f
                     val outerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.48f
                     val outerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.48f
                     drawLine(color, Offset(innerX, innerY), Offset(outerX, outerY), strokeWidth = stroke.width, cap = StrokeCap.Round)
                 }
+            }
+            AppDestination.Connect -> {
+                val bluetooth = Path().apply {
+                    moveTo(width * 0.5f, height * 0.08f)
+                    lineTo(width * 0.78f, height * 0.32f)
+                    lineTo(width * 0.36f, height * 0.68f)
+                    moveTo(width * 0.5f, height * 0.08f)
+                    lineTo(width * 0.5f, height * 0.92f)
+                    lineTo(width * 0.78f, height * 0.68f)
+                    lineTo(width * 0.25f, height * 0.2f)
+                    moveTo(width * 0.25f, height * 0.8f)
+                    lineTo(width * 0.78f, height * 0.32f)
+                }
+                drawPath(bluetooth, color, style = stroke)
             }
             AppDestination.Home -> Unit
         }
@@ -282,30 +309,18 @@ private fun ActionIcon(
 
 @Preview(showBackground = true, widthDp = 240, heightDp = 500)
 @Composable
-private fun HomeScreenConnectedPreview() {
+private fun HomeScreenPreview() {
     HomeScreen(
         destinations = listOf(
             AppDestination.WriteTag,
             AppDestination.ValidateTag,
             AppDestination.SearchPalette,
-            AppDestination.Settings
-        ),
-        isReaderConnected = true,
-        onDestinationSelected = {}
-    )
-}
-
-@Preview(showBackground = true, widthDp = 240, heightDp = 500)
-@Composable
-private fun HomeScreenDisconnectedPreview() {
-    HomeScreen(
-        destinations = listOf(
-            AppDestination.WriteTag,
-            AppDestination.ValidateTag,
-            AppDestination.SearchPalette,
-            AppDestination.Settings
+            AppDestination.LocateTag,
+            AppDestination.Settings,
+            AppDestination.Connect
         ),
         isReaderConnected = false,
-        onDestinationSelected = {}
+        onDestinationSelected = {},
+        onReaderStatusClicked = {}
     )
 }

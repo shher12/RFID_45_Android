@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun WriteTagScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Write Tag", onBack = onBack)
+    FeatureScreenContent(title = "Encode RFID", onBack = onBack)
 }
 
 @Composable
@@ -24,12 +24,22 @@ fun ValidateTagScreen(onBack: () -> Unit) {
 
 @Composable
 fun SearchPaletteScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Search Pallete", onBack = onBack)
+    FeatureScreenContent(title = "Inventory", onBack = onBack)
+}
+
+@Composable
+fun LocateTagScreen(onBack: () -> Unit) {
+    FeatureScreenContent(title = "Locate Tag", onBack = onBack)
 }
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
     FeatureScreenContent(title = "Settings", onBack = onBack)
+}
+
+@Composable
+fun ConnectScreen(onBack: () -> Unit) {
+    FeatureScreenContent(title = "Connect RFID Reader", onBack = onBack)
 }
 
 @Composable
@@ -70,6 +80,18 @@ private fun SearchPaletteScreenPreview() {
 
 @Preview(showBackground = true)
 @Composable
+private fun LocateTagScreenPreview() {
+    LocateTagScreen(onBack = {})
+}
+
+@Preview(showBackground = true)
+@Composable
 private fun SettingsScreenPreview() {
     SettingsScreen(onBack = {})
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ConnectScreenPreview() {
+    ConnectScreen(onBack = {})
 }

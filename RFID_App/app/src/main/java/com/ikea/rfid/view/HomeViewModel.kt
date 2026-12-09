@@ -10,16 +10,21 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 data class HomeState(
+    val isReaderConnected: Boolean = false,
     val destinations: List<AppDestination> = listOf(
         AppDestination.WriteTag,
         AppDestination.ValidateTag,
         AppDestination.SearchPalette,
-        AppDestination.Settings
+        AppDestination.LocateTag,
+        AppDestination.Settings,
+        AppDestination.Connect
     )
 )
 
 sealed interface HomeEvent {
     data class DestinationSelected(val destination: AppDestination) : HomeEvent
+    data class ReaderConnectionChanged(val isConnected: Boolean) : HomeEvent
+    data object ReaderStatusClicked : HomeEvent
 }
 
 
@@ -43,6 +48,18 @@ class HomeViewModel : ViewModel() {
                     }
                 }
             }
+            is HomeEvent.ReaderConnectionChanged -> {
+                _state.value = _state.value.copy(isReaderConnected = event.isConnected)
+            }
+            HomeEvent.ReaderStatusClicked -> {
+                if (!_state.value.isReaderConnected) {
+                    connectReader()
+                }
+            }
         }
+    }
+
+    private fun connectReader() {
+        // Honeywell data-collection connection flow will be added here.
     }
 }
