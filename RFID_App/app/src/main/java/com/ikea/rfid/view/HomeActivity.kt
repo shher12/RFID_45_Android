@@ -11,11 +11,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.ikea.rfid.MainActivity
+import com.ikea.rfid.MyApplication
 import com.ikea.rfid.navigation.AppNavigation
 
 class HomeActivity : ComponentActivity() {
+    private val app: MyApplication
+        get() = application as MyApplication
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        app.initializeRfidManager(this)
 
         setIntent( Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
@@ -23,6 +28,7 @@ class HomeActivity : ComponentActivity() {
         setContent {
             val homeViewModel: HomeViewModel = viewModel()
             val state = homeViewModel.state.collectAsStateWithLifecycle()
+            val readerConnected = app.readerConnected.collectAsStateWithLifecycle()
             val navController = rememberNavController()
 
             LaunchedEffect(homeViewModel, navController) {
@@ -38,6 +44,7 @@ class HomeActivity : ComponentActivity() {
                     AppNavigation(
                         navController = navController,
                         homeState = state.value,
+                        isReaderConnected = readerConnected.value,
                         onDestinationSelected = { destination ->
                             homeViewModel.onEvent(HomeEvent.DestinationSelected(destination))
                         }
@@ -45,5 +52,10 @@ class HomeActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        app.updateReaderConnectionState()
     }
 }

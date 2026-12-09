@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun WriteTagScreen(onBack: () -> Unit) {
@@ -47,4 +48,28 @@ private fun FeatureScreenContent(title: String, onBack: () -> Unit) {
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun WriteTagScreenPreview() {
+    WriteTagScreen(onBack = {})
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ValidateTagScreenPreview() {
+    ValidateTagScreen(onBack = {})
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SearchPaletteScreenPreview() {
+    SearchPaletteScreen(onBack = {})
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SettingsScreenPreview() {
+    SettingsScreen(onBack = {})
 }

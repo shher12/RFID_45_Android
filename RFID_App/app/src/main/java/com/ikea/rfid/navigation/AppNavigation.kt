@@ -15,12 +15,14 @@ import com.ikea.rfid.view.screens.WriteTagScreen
 fun AppNavigation(
     navController: NavHostController,
     homeState: HomeState,
+    isReaderConnected: Boolean,
     onDestinationSelected: (AppDestination) -> Unit
 ) {
     NavHost(navController = navController, startDestination = AppDestination.Home.route) {
         composable(AppDestination.Home.route) {
             HomeScreen(
                 destinations = homeState.destinations,
+                isReaderConnected = isReaderConnected,
                 onDestinationSelected = onDestinationSelected
             )
         }

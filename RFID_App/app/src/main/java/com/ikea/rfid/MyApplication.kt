@@ -1,18 +1,25 @@
 package com.ikea.rfid
 
 import android.app.Application
+import android.content.Context
 import android.widget.Toast
+import com.honeywell.rfidservice.EventListener
 import com.honeywell.rfidservice.ConnectionState
 import com.honeywell.rfidservice.RfidManager
 import com.honeywell.rfidservice.TriggerMode
 import com.honeywell.rfidservice.rfid.RfidReader
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class MyApplication : Application() {
     lateinit var rfidMgr: RfidManager
-     var mRfidReader: RfidReader? = null
+    var mRfidReader: RfidReader? = null
     var macAddress: String? = null
     var mEPCSelected: String = ""
     var mInLocateMode: Boolean = false
+    private var rfidManagerCreationStarted = false
+    private val _readerConnected = MutableStateFlow(false)
+    val readerConnected = _readerConnected.asStateFlow()
 
     override fun onCreate() {
         super.onCreate()
@@ -21,6 +28,12 @@ class MyApplication : Application() {
 
     @JvmOverloads
     fun checkIsRFIDReady(showToast: Boolean = true): Boolean {
+        if (!::rfidMgr.isInitialized) {
+            if (showToast) {
+                Toast.makeText(this, "RFID manager is not ready!", Toast.LENGTH_SHORT).show()
+            }
+            return false
+        }
         if (rfidMgr.connectionState !== ConnectionState.STATE_CONNECTED) {
             if (showToast) {
                 Toast.makeText(this, "Device is not Connected!", Toast.LENGTH_SHORT)
@@ -45,6 +58,54 @@ class MyApplication : Application() {
             return false
         }
         return true
+    }
+
+    fun initializeRfidManager(context: Context) {
+        if (::rfidMgr.isInitialized) {
+            updateReaderConnectionState()
+            return
+        }
+        if (rfidManagerCreationStarted) return
+        rfidManagerCreationStarted = true
+
+        RfidManager.create(context.applicationContext, object : RfidManager.CreatedCallback {
+            override fun onCreated(rfidManager: RfidManager) {
+                rfidMgr = rfidManager
+                rfidMgr.addEventListener(rfidEventListener)
+                updateReaderConnectionState()
+            }
+        })
+    }
+
+    fun updateReaderConnectionState() {
+        _readerConnected.value = ::rfidMgr.isInitialized && rfidMgr.isConnected()
+    }
+
+    private val rfidEventListener: EventListener = object : EventListener {
+        override fun onDeviceConnected(device: Any?) {
+            macAddress = device as? String
+            updateReaderConnectionState()
+        }
+
+        override fun onDeviceDisconnected(device: Any?) {
+            mRfidReader = null
+            updateReaderConnectionState()
+        }
+
+        override fun onUsbDeviceAttached(device: Any?) = Unit
+
+        override fun onUsbDeviceDetached(device: Any?) = Unit
+
+        override fun onReaderCreated(success: Boolean, reader: RfidReader?) {
+            mRfidReader = reader
+            updateReaderConnectionState()
+        }
+
+        override fun onRfidTriggered(triggered: Boolean) = Unit
+
+        override fun onTriggerModeSwitched(triggerMode: TriggerMode?) = Unit
+
+        override fun onReceivedFindingTag(count: Int) = Unit
     }
 
     companion object {
