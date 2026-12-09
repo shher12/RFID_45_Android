@@ -10,40 +10,42 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.ikea.rfid.R
 
 @Composable
 fun WriteTagScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Encode RFID", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.encode_rfid, onBack = onBack)
 }
 
 @Composable
 fun ValidateTagScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Validate Tag", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.validate_rfid, onBack = onBack)
 }
 
 @Composable
 fun SearchPaletteScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Inventory", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.inventory, onBack = onBack)
 }
 
 @Composable
 fun LocateTagScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Locate Tag", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.locate_tag, onBack = onBack)
 }
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Settings", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.settings, onBack = onBack)
 }
 
 @Composable
 fun ConnectScreen(onBack: () -> Unit) {
-    FeatureScreenContent(title = "Connect RFID Reader", onBack = onBack)
+    FeatureScreenContent(titleRes = R.string.connect_rfid_reader, onBack = onBack)
 }
 
 @Composable
-private fun FeatureScreenContent(title: String, onBack: () -> Unit) {
+private fun FeatureScreenContent(titleRes: Int, onBack: () -> Unit) {
     Scaffold { contentPadding ->
         Column(
             modifier = Modifier
@@ -52,9 +54,9 @@ private fun FeatureScreenContent(title: String, onBack: () -> Unit) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(title)
+            Text(stringResource(titleRes))
             Button(onClick = onBack) {
-                Text("Back to Home")
+                Text(stringResource(R.string.back_to_home))
             }
         }
     }

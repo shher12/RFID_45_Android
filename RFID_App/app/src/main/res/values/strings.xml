@@ -1,7 +1,132 @@
 <resources>
-    <string name="app_name">HonRfid se</string>
+    <string name="app_name">IKEA RFID Scan</string>
+    <string name="ikea_brand" translatable="false">IKEA</string>
+    <string name="home">Home</string>
+    <string name="edit">Edit</string>
+    <string name="encode_rfid">Encode RFID</string>
+    <string name="validate_rfid">Validate RFID</string>
+    <string name="inventory">Inventory</string>
+    <string name="locate_tag">Locate Tag</string>
+    <string name="settings">Settings</string>
+    <string name="connect">Connect</string>
+    <string name="connect_rfid_reader">Connect RFID Reader</string>
+    <string name="reader_connected">Reader connected</string>
+    <string name="reader_disconnected_tap_to_connect">Reader disconnected · Tap to connect</string>
+    <string name="choose_an_action">Choose an action</string>
+    <string name="store_operations_version">Store operations • v1.0</string>
+    <string name="back_to_home">Back to Home</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="device_not_connected">Device not connected.</string>
+    <string name="connected">Connected</string>
+    <string name="connected_to_device">%1$s connected.</string>
+    <string name="create_reader">Create Reader</string>
+    <string name="creating_reader">Creating reader...</string>
+    <string name="scanning_bluetooth_devices">Scanning Bluetooth devices...</string>
+    <string name="connecting">Connecting...</string>
+    <string name="connect_failed">Connect failed</string>
+    <string name="rfid_manager_not_ready">RFID manager is not ready!</string>
+    <string name="reader_not_connected">Device is not Connected!</string>
+    <string name="reader_unavailable">Reader is null!</string>
+    <string name="rfid_mode_required">Current mode is not RFID mode!</string>
+    <string name="read_failure">Read failure</string>
+    <string name="write_failure">Write failure</string>
+    <string name="lock_failure">Lock failure</string>
+    <string name="write_success">Write successfully</string>
+    <string name="lock_success">Lock successfully</string>
+    <string name="only_fast_mode_can_locate">Only in fast mode can locate a tag.</string>
+    <string name="unknown_region">Unknown region</string>
+    <string name="unknown">Unknown</string>
+    <string name="normal_read">Normal Read</string>
+    <string name="fast_read">Fast Read</string>
+    <string name="stop">Stop</string>
+    <string name="read">Read</string>
+    <string name="rssi_label">RSSI: </string>
+    <string name="rssi_value">Rssi: %1$d</string>
+    <string name="epc_id">EPC ID</string>
+    <string name="count">Count</string>
+    <string name="addition_data">Addition Data</string>
+    <string name="write_tag">Write Tag</string>
+    <string name="validate_tag">Validate Tag</string>
+    <string name="search_pallet">Search Pallet</string>
+    <string name="read_write_tag">Read/Write Tag</string>
+    <string name="lock_tag">Lock Tag</string>
+    <string name="read_button">READ</string>
+    <string name="write_button">WRITE</string>
+    <string name="lock_button">LOCK</string>
+    <string name="common">Common</string>
+    <string name="start_address">Start Address</string>
+    <string name="filter_data_hex_only">Filter Data (Hex only)</string>
+    <string name="password">Password</string>
+    <string name="read_blocks">Read Blocks</string>
+    <string name="data">Data</string>
+    <string name="scan">Scan</string>
+    <string name="session">Session</string>
+    <string name="profile">Profile</string>
+    <string name="target">Target</string>
+    <string name="q_value">QValue</string>
+    <string name="region">Region</string>
+    <string name="frequencies">Frequencies</string>
+    <string name="allow_change_frequency">Allow change frequency</string>
+    <string name="scan_mode">Scan Mode</string>
+    <string name="rfid_inventory_sound">RFID Inventory Sound</string>
+    <string name="open_close">Open/Close</string>
+    <string name="antenna_power">Antenna Power</string>
+    <string name="read_power">Read Power</string>
+    <string name="write_power">Write Power</string>
+    <string name="region_frequency">Region Frequency</string>
+    <string name="not_available">N/A</string>
+    <string name="scenario">Scenario</string>
+    <string name="addition_data_type">Addition Data Type</string>
+    <string name="fast_mode_parameters">Fast Mode Parameters</string>
+    <string name="pause_percentage">Pause Percentage</string>
+    <string name="general">General</string>
+    <string name="temperature_of_module">Temperature of Module</string>
+    <string name="module_version">Module Version</string>
+    <string name="battery_level">Battery Level</string>
+    <string name="temperature_of_battery">Temperature of Battery</string>
+    <string name="bluetooth_module_version">Bluetooth Module Version</string>
+    <string name="target_switch_interval_time">Target Switch Interval Time</string>
+    <string name="custom_edit">Custom Edit</string>
+    <string name="target_switch_interval_summary">If no tags are found before the interval times out, switch Target A to B or B to A. This applies only in Normal mode.</string>
+    <string name="invalid_value">Invalid Value!</string>
+    <string name="custom_mode_edit">Custom Mode Edit</string>
+    <string name="unable_to_load_custom_scenario">Unable to load custom scenario settings</string>
+    <string name="normal_mode">Normal mode</string>
+    <string name="fast_mode">Fast mode</string>
+    <string name="anti_interference">Anti-Interference</string>
+    <string name="multi_tags_inventory">Multi-Tags Inventory</string>
+    <string name="mass_tags_single_inventory">Mass-Tags Single Inventory</string>
+    <string name="mass_tags_multi_inventory">Mass-Tags Multi Inventory</string>
+    <string name="single_tag_fast">Single Tag Fast</string>
+    <string name="multi_tags_fast">Multi-Tags Fast</string>
+    <string name="custom">Custom</string>
+    <string name="none">None</string>
+    <string name="reserved_bank">Reserved Bank</string>
+    <string name="epc_bank">EPC Bank</string>
+    <string name="tid_bank">TID Bank</string>
+    <string name="user_bank">User Bank</string>
+    <string name="access_password">Access Password</string>
+    <string name="kill_password">Kill Password</string>
+    <string name="unlock">Unlock</string>
+    <string name="temporary_lock">Temporary lock</string>
+    <string name="permanent_lock">Permanent lock</string>
+    <string name="target_switch_interval_summary_label">Target switch interval</string>
+    <string name="scenario_summary">%1$s (%2$s)</string>
+    <string name="scenario_parameters_with_labels">Session: %1$s Profile: %2$s Target: %3$s Q: %4$s</string>
+    <string name="scenario_parameters">Session: %1$d Profile: %2$d Target: %3$d Q: %4$d</string>
+    <string name="invalid_scenario_index">Invalid &lt;%1$d&gt;</string>
+    <string name="locate_this_tag">Locate this tag</string>
+    <string name="return_items">Return items</string>
+    <string name="chip_rssi">RSSI</string>
+    <string name="chip_antenna">Antenna</string>
+    <string name="chip_frequency">Frequency</string>
+    <string name="chip_time">Time</string>
+    <string name="chip_rfu">RFU</string>
+    <string name="chip_profile">Profile</string>
+    <string name="chip_data">Data</string>
+    <string name="hardware_software_version">Hardware Version:\n%1$s\nSoftware Version:\n%2$s</string>
     <string name="dialog_enable_location">To use Bluetooth, you need to enable location service first. Please click OK and enable it manually.</string>
 
     <string name="settings_key_scan_mode">KEY_SCAN_MODE</string>
@@ -42,17 +167,11 @@
     <string name="chip_pro">pro</string>
     <string name="chip_data">data</string>
 
-    <string name="settings_version_result">Hardware Version:\n%1$s\nSoftware Version:\n%2$s</string>
-
-    <string name="settings_scenario_invalid_value">Invalid Value!</string>
-    <string name="settings_scenario_target_switch_interval_summary">
-        If no tags find when interval time out then Switch Target A->B or B->A. This take affect when Scan Mode is in Normal Mode
-    </string>
-    <string name="settings_scenario_custom_edit">Custom Mode Edit</string>
+    <string name="settings_version_result">@string/hardware_software_version</string>
 
     <string-array name="settings_scan_mode_entries">
-        <item>Normal mode</item>
-        <item>Fast mode</item>
+        <item>@string/normal_mode</item>
+        <item>@string/fast_mode</item>
     </string-array>
 
     <string-array name="settings_scan_mode_entryValues">
@@ -144,15 +263,29 @@
         <item>Georgia</item>
         <item>Montenegro</item>
     </string-array>
+    <string-array name="settings_regions_values" translatable="false">
+        <item>China</item><item>Europe</item><item>EU</item><item>NA</item><item>US</item>
+        <item>Algeria</item><item>ANZ</item><item>Bangladesh</item><item>Brazil</item>
+        <item>Brunei Darussalam</item><item>Chile</item><item>Hong Kong</item><item>India</item>
+        <item>Indonesia</item><item>Israel</item><item>Japan</item><item>Korea</item><item>Malaysia</item>
+        <item>Morocco</item><item>Peru</item><item>Russian</item><item>Singapore</item>
+        <item>South Africa</item><item>Taiwan</item><item>Thailand</item><item>Venezuela, RB</item>
+        <item>Vietnam</item><item>Serbia</item><item>Bahrain</item><item>Qatar</item><item>Tunisia</item>
+        <item>Aruba</item><item>Canada</item><item>Mexico</item><item>Saudi Arabia</item><item>UAE</item>
+        <item>Colombia</item><item>Kuwait</item><item>Macao</item><item>Botswana</item><item>Namibia</item>
+        <item>Zambia</item><item>Senegal</item><item>Ecuador</item><item>Panama</item><item>Paraguay</item>
+        <item>Argentina</item><item>Oman</item><item>United Kingdom</item><item>Switzerland</item>
+        <item>Turkey</item><item>Georgia</item><item>Montenegro</item>
+    </string-array>
 
     <string-array name="settings_scenario_mode_entries">
-        <item>Anti-Interference </item>
-        <item>Multi-Tags Inventory </item>
-        <item>Mass-Tags Single Inventory </item>
-        <item>Mass-Tags Multi Inventory </item>
-        <item>Single Tag Fast </item>
-        <item>Multi-Tags Fast </item>
-        <item>Custom </item>
+        <item>@string/anti_interference</item>
+        <item>@string/multi_tags_inventory</item>
+        <item>@string/mass_tags_single_inventory</item>
+        <item>@string/mass_tags_multi_inventory</item>
+        <item>@string/single_tag_fast</item>
+        <item>@string/multi_tags_fast</item>
+        <item>@string/custom</item>
     </string-array>
 
     <string-array name="settings_scenario_mode_entryValues">
@@ -163,14 +296,6 @@
         <item>1005</item>
         <item>1006</item>
         <item>1007</item>
-    </string-array>
-
-    <string-array name="settings_addition_data_type">
-        <item>None</item>
-        <item>Reserved Bank</item>
-        <item>Epc Bank</item>
-        <item>Tid Bank</item>
-        <item>User Bank</item>
     </string-array>
 
     <string-array name="settings_pause_percentage_entries">
@@ -201,38 +326,61 @@
         <item>10</item>
     </string-array>
 
+    <string-array name="read_filter_banks">
+        <item>@string/epc_bank</item>
+        <item>@string/tid_bank</item>
+        <item>@string/user_bank</item>
+    </string-array>
+
+    <string name="inv_tag_cb_locate">@string/locate_this_tag</string>
+
     <string-array name="edit_filter_banks">
-        <item>Epc Bank</item>
-        <item>Tid Bank</item>
-        <item>User Bank</item>
+        <item>@string/epc_bank</item>
+        <item>@string/tid_bank</item>
+        <item>@string/user_bank</item>
     </string-array>
-
     <string-array name="edit_rw_banks">
-        <item>Reserved Bank</item>
-        <item>Epc Bank</item>
-        <item>Tid Bank</item>
-        <item>User Bank</item>
+        <item>@string/reserved_bank</item>
+        <item>@string/epc_bank</item>
+        <item>@string/tid_bank</item>
+        <item>@string/user_bank</item>
     </string-array>
-
     <string-array name="edit_lock_area">
+        <item>@string/access_password</item>
+        <item>@string/kill_password</item>
+        <item>@string/epc_bank</item>
+        <item>@string/tid_bank</item>
+        <item>@string/user_bank</item>
+    </string-array>
+    <string-array name="edit_lock_area_values" translatable="false">
         <item>Access Password</item>
         <item>Kill Password</item>
         <item>Epc Bank</item>
         <item>Tid Bank</item>
         <item>User Bank</item>
     </string-array>
-
     <string-array name="edit_lock_type">
+        <item>@string/unlock</item>
+        <item>@string/temporary_lock</item>
+        <item>@string/permanent_lock</item>
+    </string-array>
+    <string-array name="edit_lock_type_values" translatable="false">
         <item>Unlock</item>
         <item>Temporary lock</item>
         <item>Permanent lock</item>
     </string-array>
-
-    <string-array name="read_filter_banks">
+    <string-array name="settings_addition_data_type">
+        <item>@string/none</item>
+        <item>@string/reserved_bank</item>
+        <item>@string/epc_bank</item>
+        <item>@string/tid_bank</item>
+        <item>@string/user_bank</item>
+    </string-array>
+    <string-array name="settings_addition_data_type_values" translatable="false">
+        <item>None</item>
+        <item>Reserved Bank</item>
         <item>Epc Bank</item>
         <item>Tid Bank</item>
         <item>User Bank</item>
     </string-array>
-
-    <string name="inv_tag_cb_locate">Locate this tag</string>
 </resources>

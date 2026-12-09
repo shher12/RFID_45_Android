@@ -29,9 +29,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ikea.rfid.R
 import com.ikea.rfid.navigation.AppDestination
 
 private val Navy = Color(0xFF09245A)
@@ -68,14 +70,14 @@ fun HomeScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "IKEA",
+                    text = stringResource(R.string.ikea_brand),
                     color = Blue,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Black
                 )
             }
             Text(
-                text = "IKEA RFID Scan",
+                text = stringResource(R.string.app_name),
                 modifier = Modifier.padding(start = 12.dp),
                 color = Color.White,
                 fontSize = 17.sp,
@@ -118,7 +120,10 @@ fun HomeScreen(
                         )
                     }
                     Text(
-                        text = if (isReaderConnected) "Reader connected" else "Reader disconnected · Tap to connect",
+                        text = stringResource(
+                            if (isReaderConnected) R.string.reader_connected
+                            else R.string.reader_disconnected_tap_to_connect
+                        ),
                         modifier = Modifier.padding(start = 10.dp),
                         color = statusColor,
                         fontSize = 12.sp,
@@ -128,7 +133,7 @@ fun HomeScreen(
             }
 
             Text(
-                text = "Choose an action",
+                text = stringResource(R.string.choose_an_action),
                 modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
                 color = Navy,
                 fontSize = 17.sp,
@@ -163,7 +168,7 @@ fun HomeScreen(
                                     color = Blue
                                 )
                                 Text(
-                                    text = destination.title,
+                                    text = stringResource(destination.titleRes),
                                     modifier = Modifier.padding(top = 8.dp),
                                     color = Color(0xFF17243A),
                                     fontSize = 14.sp,
@@ -181,7 +186,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = "Store operations • v1.0",
+                text = stringResource(R.string.store_operations_version),
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(bottom = 14.dp),
