@@ -119,13 +119,13 @@
     <string name="invalid_scenario_index">Invalid &lt;%1$d&gt;</string>
     <string name="locate_this_tag">Locate this tag</string>
     <string name="return_items">Return items</string>
-    <string name="chip_rssi">RSSI</string>
+    <string name="chip_rssi_caps">RSSI</string>
     <string name="chip_antenna">Antenna</string>
-    <string name="chip_frequency">Frequency</string>
-    <string name="chip_time">Time</string>
-    <string name="chip_rfu">RFU</string>
+    <string name="chip_frequency_camel">Frequency</string>
+    <string name="chip_time_camel">Time</string>
+    <string name="chip_rfu_camel">RFU</string>
     <string name="chip_profile">Profile</string>
-    <string name="chip_data">Data</string>
+    <string name="chip_data_camel">Data</string>
     <string name="hardware_software_version">Hardware Version:\n%1$s\nSoftware Version:\n%2$s</string>
     <string name="dialog_enable_location">To use Bluetooth, you need to enable location service first. Please click OK and enable it manually.</string>
 
@@ -167,7 +167,9 @@
     <string name="chip_pro">pro</string>
     <string name="chip_data">data</string>
 
-    <string name="settings_version_result">@string/hardware_software_version</string>
+    <string name="settings_version_result">settings_version_result</string>
+    <string name="settings_scenario_invalid_value">Invalid scenario value</string>
+    <string name="settings_scenario_custom_edit">Custom Scenario</string>
 
     <string-array name="settings_scan_mode_entries">
         <item>@string/normal_mode</item>
