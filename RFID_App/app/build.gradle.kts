@@ -37,6 +37,7 @@ android {
 
 dependencies {
     implementation(files("libs/honeywell_rfid_sdk.aar"))
+    implementation(files("libs/DataCollection.aar"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.ui)
