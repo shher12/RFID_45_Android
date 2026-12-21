@@ -4,11 +4,12 @@ import androidx.annotation.StringRes
 import com.ikea.rfid.R
 
 enum class AppDestination(val route: String, @field:StringRes val titleRes: Int) {
-    Home("home", R.string.home),
-    WriteTag("write-tag", R.string.encode_rfid),
-    ValidateTag("validate-tag", R.string.validate_rfid),
-    SearchPalette("search-palette", R.string.inventory),
-    LocateTag("locate-tag", R.string.locate_tag),
-    Settings("settings", R.string.settings),
-    Connect("connect", R.string.connect)
+    Home(
+        NavigationConstants.HOME_ROUTE, R.string.home),
+    WriteTag(NavigationConstants.WRITE_TAG_ROUTE, R.string.encode_rfid),
+    ValidateTag(NavigationConstants.VALIDATE_TAG_ROUTE, R.string.validate_rfid),
+    SearchPalette(NavigationConstants.SEARCH_PALETTE_ROUTE, R.string.inventory),
+    LocateTag(NavigationConstants.LOCATE_TAG_ROUTE, R.string.locate_tag),
+    Settings(NavigationConstants.SETTINGS_ROUTE, R.string.settings),
+    Connect(NavigationConstants.CONNECT_ROUTE, R.string.connect)
 }

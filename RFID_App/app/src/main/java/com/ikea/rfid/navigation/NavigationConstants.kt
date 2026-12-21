@@ -1,0 +1,11 @@
+package com.ikea.rfid.navigation
+
+object NavigationConstants {
+    const val HOME_ROUTE = "home"
+    const val WRITE_TAG_ROUTE = "write-tag"
+    const val VALIDATE_TAG_ROUTE = "validate-tag"
+    const val SEARCH_PALETTE_ROUTE = "search-palette"
+    const val LOCATE_TAG_ROUTE = "locate-tag"
+    const val SETTINGS_ROUTE = "settings"
+    const val CONNECT_ROUTE = "connect"
+}
