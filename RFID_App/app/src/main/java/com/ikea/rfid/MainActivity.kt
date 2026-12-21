@@ -225,10 +225,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun clickBtnInventory(v: View?) {
-        val intent = Intent(this@MainActivity, ReadActivity::class.java)
-        startActivity(intent)
-    }
+//    fun clickBtnInventory(v: View?) {
+//        val intent = Intent(this@MainActivity, ReadActivity::class.java)
+//        startActivity(intent)
+//    }
 
     fun clickBtnCreateReader(view: View?) {
         mHandler.postDelayed(object : Runnable {
@@ -240,15 +240,15 @@ class MainActivity : AppCompatActivity() {
         mWaitDialog = ProgressDialog.show(this, null, "Creating reader...")
     }
 
-    fun clickBtnSettings(view: View?) {
-        val intent = Intent(this, SettingsActivity::class.java)
-        startActivity(intent)
-    }
-
-    fun clickBtnEdit(view: View?) {
-        val intent = Intent(this, EditActivity::class.java)
-        startActivity(intent)
-    }
+//    fun clickBtnSettings(view: View?) {
+//        val intent = Intent(this, SettingsActivity::class.java)
+//        startActivity(intent)
+//    }
+//
+//    fun clickBtnEdit(view: View?) {
+//        val intent = Intent(this, EditActivity::class.java)
+//        startActivity(intent)
+//    }
 
     private fun scan() {
         if (!this.isBluetoothPermissionGranted) {

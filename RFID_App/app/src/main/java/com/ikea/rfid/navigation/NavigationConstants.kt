@@ -8,4 +8,9 @@ object NavigationConstants {
     const val LOCATE_TAG_ROUTE = "locate-tag"
     const val SETTINGS_ROUTE = "settings"
     const val CONNECT_ROUTE = "connect"
+
+    ////////
+    const val KEY_SCENARIO: String = "KEY_SCENARIO"
+    const val KEY_RFID_TARGET_INTERVAL: String = "KEY_SCENARIO_TARGET_INTERVAL"
+
 }
