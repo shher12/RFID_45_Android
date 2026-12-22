@@ -1,4 +1,4 @@
-package com.ikea.rfid.view.screens
+package com.ikea.rfid.feature.home
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ikea.rfid.R
 import com.ikea.rfid.navigation.AppDestination
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun HomeScreen(
@@ -265,7 +267,7 @@ private fun ActionIcon(
                     moveTo(width * 0.5f, height * 0.92f)
                     quadraticTo(width * 0.14f, height * 0.52f, width * 0.14f, height * 0.38f)
                     arcTo(
-                        rect = androidx.compose.ui.geometry.Rect(
+                        rect = Rect(
                             width * 0.14f,
                             height * 0.08f,
                             width * 0.86f,
@@ -291,10 +293,10 @@ private fun ActionIcon(
                 drawCircle(color, width * 0.12f, Offset(width * 0.5f, height * 0.5f), style = stroke)
                 repeat(8) { index ->
                     val angle = Math.toRadians(index * 45.0)
-                    val innerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.36f
-                    val innerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.36f
-                    val outerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.48f
-                    val outerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.48f
+                    val innerX = width * 0.5f + cos(angle).toFloat() * width * 0.36f
+                    val innerY = height * 0.5f + sin(angle).toFloat() * height * 0.36f
+                    val outerX = width * 0.5f + cos(angle).toFloat() * width * 0.48f
+                    val outerY = height * 0.5f + sin(angle).toFloat() * height * 0.48f
                     drawLine(color, Offset(innerX, innerY), Offset(outerX, outerY), strokeWidth = stroke.width, cap = StrokeCap.Round)
                 }
             }

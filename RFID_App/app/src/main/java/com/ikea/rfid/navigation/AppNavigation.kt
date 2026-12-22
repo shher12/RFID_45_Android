@@ -30,7 +30,7 @@ import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.AboutRoute
 import com.ikea.rfid.feature.home.contract.HomeState
 import com.ikea.rfid.view.screens.ConnectScreen
-import com.ikea.rfid.view.screens.HomeScreen
+import com.ikea.rfid.feature.home.HomeScreen
 import com.ikea.rfid.view.screens.LocateTagScreen
 import com.ikea.rfid.view.screens.SettingsScreen
 import com.ikea.rfid.view.screens.ValidateTagScreen
