@@ -1,17 +1,19 @@
 package com.ikea.rfid.view
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
-import com.ikea.rfid.MainActivity
+import androidx.compose.ui.res.colorResource
+import com.ikea.rfid.R
 import com.ikea.rfid.MyApplication
+import com.ikea.rfid.navigation.AppDestination
 import com.ikea.rfid.navigation.AppNavigation
 
 class HomeActivity : ComponentActivity() {
@@ -22,39 +24,68 @@ class HomeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         app.initializeRfidManager(this)
 
-        setIntent( Intent(this, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
-
         setContent {
             val homeViewModel: HomeViewModel = viewModel()
-            val state = homeViewModel.state.collectAsStateWithLifecycle()
-            val readerConnected = app.readerConnected.collectAsStateWithLifecycle()
+            val state = homeViewModel.state.collectAsStateWithLifecycle().value
+            val readerConnected = app.readerConnected.collectAsStateWithLifecycle().value
             val navController = rememberNavController()
 
-            LaunchedEffect(homeViewModel, readerConnected.value) {
+            LaunchedEffect(homeViewModel, readerConnected) {
                 homeViewModel.onEvent(
-                    HomeEvent.ReaderConnectionChanged(readerConnected.value)
+                    HomeEvent.ReaderConnectionChanged(readerConnected)
                 )
             }
 
             LaunchedEffect(homeViewModel, navController) {
                 homeViewModel.effects.collect { effect ->
                     when (effect) {
-                        is HomeEffect.Navigate -> navController.navigate(effect.destination.route)
+                        is HomeEffect.Navigate -> navController.navigate(effect.destination.route) {
+                            popUpTo(AppDestination.Home.route)
+                            launchSingleTop = true
+                        }
                     }
                 }
             }
 
-            MaterialTheme {
-                Surface {
+            MaterialTheme(
+                colorScheme = lightColorScheme(
+                    primary = colorResource(R.color.ikeaBlue),
+                    onPrimary = colorResource(R.color.ikeaWhite),
+                    secondary = colorResource(R.color.ikeaYellow),
+                    onSecondary = colorResource(R.color.ikeaNavy),
+                    background = colorResource(R.color.ikeaBackground),
+                    surface = colorResource(R.color.ikeaWhite),
+                    onSurface = colorResource(R.color.ikeaText),
+                    primaryContainer = colorResource(R.color.ikeaYellow),
+                    onPrimaryContainer = colorResource(R.color.ikeaNavy)
+                )
+            ) {
+                Surface(color = colorResource(R.color.ikeaBackground)) {
                     AppNavigation(
                         navController = navController,
-                        homeState = state.value,
+                        homeState = state,
                         onDestinationSelected = { destination ->
                             homeViewModel.onEvent(HomeEvent.DestinationSelected(destination))
                         },
                         onReaderStatusClicked = {
                             homeViewModel.onEvent(HomeEvent.ReaderStatusClicked)
+                        },
+                        onScreenChanged = { destination ->
+                            homeViewModel.onEvent(HomeEvent.ScreenChanged(destination))
+                        },
+                        onDraftChanged = { destination, value ->
+                            homeViewModel.onEvent(HomeEvent.DraftChanged(destination, value))
+                        },
+                        onBottomNavigationScrollableChanged = { enabled ->
+                            homeViewModel.onEvent(
+                                HomeEvent.BottomNavigationScrollableChanged(enabled)
+                            )
+                        },
+                        onConfirmNavigation = {
+                            homeViewModel.onEvent(HomeEvent.ConfirmNavigation)
+                        },
+                        onDismissNavigation = {
+                            homeViewModel.onEvent(HomeEvent.DismissNavigation)
                         }
                     )
                 }

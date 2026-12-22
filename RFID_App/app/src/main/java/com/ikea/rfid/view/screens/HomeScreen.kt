@@ -29,18 +29,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ikea.rfid.R
 import com.ikea.rfid.navigation.AppDestination
-
-private val Navy = Color(0xFF09245A)
-private val Blue = Color(0xFF0067B1)
-private val Yellow = Color(0xFFFFD817)
-private val Green = Color(0xFF008000)
-private val Red = Color(0xFFC62828)
 
 @Composable
 fun HomeScreen(
@@ -52,13 +47,20 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FC))
+            .background(colorResource(R.color.ikeaBackground))
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .background(Brush.horizontalGradient(listOf(Color(0xFF0879C7), Color(0xFF00549A))))
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            colorResource(R.color.ikeaBlue),
+                            colorResource(R.color.colorPrimaryDark)
+                        )
+                    )
+                )
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -66,12 +68,12 @@ fun HomeScreen(
                 modifier = Modifier
                     .size(width = 62.dp, height = 30.dp)
                     .clip(CircleShape)
-                    .background(Yellow),
+                    .background(colorResource(R.color.ikeaYellow)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = stringResource(R.string.ikea_brand),
-                    color = Blue,
+                    color = colorResource(R.color.ikeaBlue),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Black
                 )
@@ -79,7 +81,7 @@ fun HomeScreen(
             Text(
                 text = stringResource(R.string.app_name),
                 modifier = Modifier.padding(start = 12.dp),
-                color = Color.White,
+                color = colorResource(R.color.ikeaWhite),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -91,7 +93,9 @@ fun HomeScreen(
                 .padding(horizontal = 12.dp)
         ) {
             Spacer(modifier = Modifier.height(14.dp))
-            val statusColor = if (isReaderConnected) Green else Red
+            val statusColor = colorResource(
+                if (isReaderConnected) R.color.ikeaSuccess else R.color.ikeaError
+            )
             Surface(
                 onClick = onReaderStatusClicked,
                 enabled = !isReaderConnected,
@@ -99,7 +103,10 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .height(38.dp),
                 shape = RoundedCornerShape(9.dp),
-                color = if (isReaderConnected) Color(0xFFE4F4E9) else Color(0xFFFCE8E8)
+                color = colorResource(
+                    if (isReaderConnected) R.color.ikeaSuccessBackground
+                    else R.color.ikeaErrorBackground
+                )
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp),
@@ -114,7 +121,7 @@ fun HomeScreen(
                     ) {
                         Text(
                             text = if (isReaderConnected) "✓" else "×",
-                            color = Color.White,
+                            color = colorResource(R.color.ikeaWhite),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -135,7 +142,7 @@ fun HomeScreen(
             Text(
                 text = stringResource(R.string.choose_an_action),
                 modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
-                color = Navy,
+                color = colorResource(R.color.ikeaNavy),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -152,7 +159,7 @@ fun HomeScreen(
                                 .weight(1f)
                                 .height(104.dp),
                             shape = RoundedCornerShape(12.dp),
-                            color = Color.White,
+                            color = colorResource(R.color.ikeaWhite),
                             shadowElevation = 2.dp
                         ) {
                             Column(
@@ -165,12 +172,12 @@ fun HomeScreen(
                                 ActionIcon(
                                     destination = destination,
                                     modifier = Modifier.size(36.dp),
-                                    color = Blue
+                                    color = colorResource(R.color.ikeaBlue)
                                 )
                                 Text(
                                     text = stringResource(destination.titleRes),
                                     modifier = Modifier.padding(top = 8.dp),
-                                    color = Color(0xFF17243A),
+                                    color = colorResource(R.color.ikeaText),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -190,7 +197,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(bottom = 14.dp),
-                color = Color(0xFF52617A),
+                color = colorResource(R.color.ikeaSecondaryText),
                 fontSize = 11.sp
             )
         }

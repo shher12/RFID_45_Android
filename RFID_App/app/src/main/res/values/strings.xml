@@ -2,6 +2,9 @@
     <string name="app_name">IKEA RFID Scan</string>
     <string name="ikea_brand" translatable="false">IKEA</string>
     <string name="home">Home</string>
+    <string name="encode_tab">Encode</string>
+    <string name="check_tab">Check</string>
+    <string name="search_tab">Search</string>
     <string name="edit">Edit</string>
     <string name="encode_rfid">Encode RFID</string>
     <string name="validate_rfid">Validate RFID</string>
@@ -15,6 +18,16 @@
     <string name="choose_an_action">Choose an action</string>
     <string name="store_operations_version">Store operations • v1.0</string>
     <string name="back_to_home">Back to Home</string>
+    <string name="unsaved_changes_title">Discard your changes?</string>
+    <string name="unsaved_changes_message">You have unsaved changes on this screen. Leave and discard them?</string>
+    <string name="discard_changes">Discard</string>
+    <string name="scrollable_navigation_title">Scrollable bottom navigation</string>
+    <string name="scrollable_navigation_description">Allow horizontal scrolling for the bottom navigation tabs.</string>
+    <string name="encode_epc_label">EPC to encode</string>
+    <string name="check_epc_label">EPC to check</string>
+    <string name="search_query_label">Search inventory</string>
+    <string name="feature_input_hint">Your entry is kept while you stay on this screen.</string>
+    <string name="feature_ready_message">This screen is ready for RFID operations.</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="disconnect">Disconnect</string>
