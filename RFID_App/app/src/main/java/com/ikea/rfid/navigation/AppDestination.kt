@@ -20,10 +20,10 @@ enum class AppDestination(
         R.string.validate_rfid,
         R.string.check_tab
     ),
-    SearchPalette(
-        NavigationConstants.SEARCH_PALETTE_ROUTE,
-        R.string.inventory,
-        R.string.search_tab
+    About(
+        NavigationConstants.ABOUT_ROUTE,
+        R.string.about,
+        R.string.about
     ),
     LocateTag(
         NavigationConstants.LOCATE_TAG_ROUTE,

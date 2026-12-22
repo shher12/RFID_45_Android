@@ -49,17 +49,6 @@ fun ValidateTagScreen(draft: String, onDraftChanged: (String) -> Unit, onBack: (
 }
 
 @Composable
-fun SearchPaletteScreen(draft: String, onDraftChanged: (String) -> Unit, onBack: () -> Unit) {
-    FeatureScreenContent(
-        titleRes = R.string.inventory,
-        fieldLabelRes = R.string.search_query_label,
-        draft = draft,
-        onDraftChanged = onDraftChanged,
-        onBack = onBack
-    )
-}
-
-@Composable
 fun LocateTagScreen(onBack: () -> Unit) {
     FeatureScreenContent(titleRes = R.string.locate_tag, onBack = onBack)
 }

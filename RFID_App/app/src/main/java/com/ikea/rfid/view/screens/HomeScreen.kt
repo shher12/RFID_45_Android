@@ -249,18 +249,16 @@ private fun ActionIcon(
                 }
                 drawPath(check, color, style = stroke)
             }
-            AppDestination.SearchPalette -> {
-                repeat(3) { index ->
-                    val top = height * (0.12f + index * 0.25f)
-                    val layer = Path().apply {
-                        moveTo(width * 0.5f, top)
-                        lineTo(width * 0.9f, top + height * 0.18f)
-                        lineTo(width * 0.5f, top + height * 0.36f)
-                        lineTo(width * 0.1f, top + height * 0.18f)
-                        close()
-                    }
-                    drawPath(layer, color, style = stroke)
-                }
+            AppDestination.About -> {
+                drawCircle(color, radius = width * 0.4f, center = Offset(width * 0.5f, height * 0.5f), style = stroke)
+                drawCircle(color, radius = width * 0.045f, center = Offset(width * 0.5f, height * 0.28f))
+                drawLine(
+                    color,
+                    Offset(width * 0.5f, height * 0.43f),
+                    Offset(width * 0.5f, height * 0.7f),
+                    strokeWidth = stroke.width,
+                    cap = StrokeCap.Round
+                )
             }
             AppDestination.LocateTag -> {
                 val pin = Path().apply {
@@ -326,7 +324,7 @@ private fun HomeScreenPreview() {
         destinations = listOf(
             AppDestination.WriteTag,
             AppDestination.ValidateTag,
-            AppDestination.SearchPalette,
+            AppDestination.About,
             AppDestination.LocateTag,
             AppDestination.Settings,
             AppDestination.Connect

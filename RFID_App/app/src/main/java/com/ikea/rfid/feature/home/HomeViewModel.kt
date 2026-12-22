@@ -1,49 +1,17 @@
-package com.ikea.rfid.view
+package com.ikea.rfid.feature.home
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ikea.rfid.feature.home.contract.HomeEffect
+import com.ikea.rfid.feature.home.contract.HomeEvent
+import com.ikea.rfid.feature.home.contract.HomeState
 import com.ikea.rfid.navigation.AppDestination
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-
-data class HomeState(
-    val isReaderConnected: Boolean = false,
-    val destinations: List<AppDestination> = listOf(
-        AppDestination.WriteTag,
-        AppDestination.ValidateTag,
-        AppDestination.SearchPalette,
-        AppDestination.LocateTag,
-        AppDestination.Settings,
-        AppDestination.Connect
-    ),
-    val currentDestination: AppDestination = AppDestination.Home,
-    val drafts: Map<AppDestination, String> = emptyMap(),
-    val dirtyDestinations: Set<AppDestination> = emptySet(),
-    val isBottomNavigationScrollable: Boolean = false,
-    val pendingDestination: AppDestination? = null
-) {
-    val currentScreenIsDirty: Boolean
-        get() = currentDestination in dirtyDestinations
-}
-
-sealed interface HomeEvent {
-    data class DestinationSelected(val destination: AppDestination) : HomeEvent
-    data class ScreenChanged(val destination: AppDestination) : HomeEvent
-    data class DraftChanged(val destination: AppDestination, val value: String) : HomeEvent
-    data class BottomNavigationScrollableChanged(val enabled: Boolean) : HomeEvent
-    data class ReaderConnectionChanged(val isConnected: Boolean) : HomeEvent
-    data object ConfirmNavigation : HomeEvent
-    data object DismissNavigation : HomeEvent
-    data object ReaderStatusClicked : HomeEvent
-}
-
-sealed interface HomeEffect {
-    data class Navigate(val destination: AppDestination) : HomeEffect
-}
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val preferences = application.getSharedPreferences(PREFERENCES_NAME, 0)
@@ -132,7 +100,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             AppDestination.Home,
             AppDestination.WriteTag,
             AppDestination.ValidateTag,
-            AppDestination.SearchPalette,
+            AppDestination.About,
             AppDestination.Settings
         )
     }

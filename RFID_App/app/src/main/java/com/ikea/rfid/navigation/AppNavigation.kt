@@ -27,11 +27,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ikea.rfid.R
-import com.ikea.rfid.view.HomeState
+import com.ikea.rfid.feature.about.AboutRoute
+import com.ikea.rfid.feature.home.contract.HomeState
 import com.ikea.rfid.view.screens.ConnectScreen
 import com.ikea.rfid.view.screens.HomeScreen
 import com.ikea.rfid.view.screens.LocateTagScreen
-import com.ikea.rfid.view.screens.SearchPaletteScreen
 import com.ikea.rfid.view.screens.SettingsScreen
 import com.ikea.rfid.view.screens.ValidateTagScreen
 import com.ikea.rfid.view.screens.WriteTagScreen
@@ -40,7 +40,7 @@ private val tabDestinations = listOf(
     AppDestination.Home,
     AppDestination.WriteTag,
     AppDestination.ValidateTag,
-    AppDestination.SearchPalette,
+    AppDestination.About,
     AppDestination.Settings
 )
 
@@ -101,12 +101,8 @@ fun AppNavigation(
                     onBack = { onDestinationSelected(AppDestination.Home) }
                 )
             }
-            composable(AppDestination.SearchPalette.route) {
-                SearchPaletteScreen(
-                    draft = homeState.drafts[AppDestination.SearchPalette].orEmpty(),
-                    onDraftChanged = { onDraftChanged(AppDestination.SearchPalette, it) },
-                    onBack = { onDestinationSelected(AppDestination.Home) }
-                )
+            composable(AppDestination.About.route) {
+                AboutRoute(onBack = { onDestinationSelected(AppDestination.Home) })
             }
             composable(AppDestination.Settings.route) {
                 SettingsScreen(
@@ -190,7 +186,7 @@ private val AppDestination.tabIcon: String
         AppDestination.Home -> "⌂"
         AppDestination.WriteTag -> "✎"
         AppDestination.ValidateTag -> "✓"
-        AppDestination.SearchPalette -> "⌕"
+        AppDestination.About -> "ⓘ"
         AppDestination.Settings -> "⚙"
         AppDestination.LocateTag -> "⌖"
         AppDestination.Connect -> "↔"

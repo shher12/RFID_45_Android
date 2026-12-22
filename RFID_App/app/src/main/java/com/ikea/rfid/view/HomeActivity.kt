@@ -8,11 +8,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.compose.ui.res.colorResource
 import com.ikea.rfid.R
 import com.ikea.rfid.MyApplication
+import com.ikea.rfid.feature.home.HomeViewModel
+import com.ikea.rfid.feature.home.contract.HomeEffect
+import com.ikea.rfid.feature.home.contract.HomeEvent
 import com.ikea.rfid.navigation.AppDestination
 import com.ikea.rfid.navigation.AppNavigation
 
@@ -29,6 +35,7 @@ class HomeActivity : ComponentActivity() {
             val state = homeViewModel.state.collectAsStateWithLifecycle().value
             val readerConnected = app.readerConnected.collectAsStateWithLifecycle().value
             val navController = rememberNavController()
+            val lifecycleOwner = LocalLifecycleOwner.current
 
             LaunchedEffect(homeViewModel, readerConnected) {
                 homeViewModel.onEvent(
@@ -36,12 +43,14 @@ class HomeActivity : ComponentActivity() {
                 )
             }
 
-            LaunchedEffect(homeViewModel, navController) {
-                homeViewModel.effects.collect { effect ->
-                    when (effect) {
-                        is HomeEffect.Navigate -> navController.navigate(effect.destination.route) {
-                            popUpTo(AppDestination.Home.route)
-                            launchSingleTop = true
+            LaunchedEffect(homeViewModel, navController, lifecycleOwner) {
+                lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    homeViewModel.effects.collect { effect ->
+                        when (effect) {
+                            is HomeEffect.Navigate -> navController.navigate(effect.destination.route) {
+                                popUpTo(AppDestination.Home.route)
+                                launchSingleTop = true
+                            }
                         }
                     }
                 }
