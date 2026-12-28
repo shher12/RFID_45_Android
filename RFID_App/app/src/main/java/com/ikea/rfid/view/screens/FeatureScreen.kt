@@ -1,7 +1,6 @@
 package com.ikea.rfid.view.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +15,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ikea.rfid.R
+import com.ikea.rfid.view.components.ScreenHeader
 
 @Composable
 fun WriteTagScreen(draft: String, onDraftChanged: (String) -> Unit, onBack: () -> Unit) {
@@ -156,30 +155,6 @@ private fun FeatureScreenContent(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun ScreenHeader(titleRes: Int, onBack: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(colorResource(R.color.ikeaBlue))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = stringResource(titleRes),
-            color = colorResource(R.color.ikeaWhite),
-            style = MaterialTheme.typography.titleLarge
-        )
-        TextButton(onClick = onBack) {
-            Text(
-                text = stringResource(R.string.home),
-                color = colorResource(R.color.ikeaYellow)
-            )
         }
     }
 }

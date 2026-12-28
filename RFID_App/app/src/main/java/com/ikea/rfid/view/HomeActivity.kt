@@ -76,6 +76,9 @@ class HomeActivity : ComponentActivity() {
                         onDestinationSelected = { destination ->
                             homeViewModel.onEvent(HomeEvent.DestinationSelected(destination))
                         },
+                        onBackToHome = {
+                            homeViewModel.onEvent(HomeEvent.BackToHomeClicked)
+                        },
                         onReaderStatusClicked = {
                             homeViewModel.onEvent(HomeEvent.ReaderStatusClicked)
                         },

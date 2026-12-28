@@ -49,6 +49,7 @@ fun AppNavigation(
     navController: NavHostController,
     homeState: HomeState,
     onDestinationSelected: (AppDestination) -> Unit,
+    onBackToHome: () -> Unit,
     onReaderStatusClicked: () -> Unit,
     onScreenChanged: (AppDestination) -> Unit,
     onDraftChanged: (AppDestination, String) -> Unit,
@@ -91,31 +92,31 @@ fun AppNavigation(
                 WriteTagScreen(
                     draft = homeState.drafts[AppDestination.WriteTag].orEmpty(),
                     onDraftChanged = { onDraftChanged(AppDestination.WriteTag, it) },
-                    onBack = { onDestinationSelected(AppDestination.Home) }
+                    onBack = onBackToHome
                 )
             }
             composable(AppDestination.ValidateTag.route) {
                 ValidateTagScreen(
                     draft = homeState.drafts[AppDestination.ValidateTag].orEmpty(),
                     onDraftChanged = { onDraftChanged(AppDestination.ValidateTag, it) },
-                    onBack = { onDestinationSelected(AppDestination.Home) }
+                    onBack = onBackToHome
                 )
             }
             composable(AppDestination.About.route) {
-                AboutRoute(onBack = { onDestinationSelected(AppDestination.Home) })
+                AboutRoute(onBack = onBackToHome)
             }
             composable(AppDestination.Settings.route) {
                 SettingsScreen(
                     isBottomNavigationScrollable = homeState.isBottomNavigationScrollable,
                     onBottomNavigationScrollableChanged = onBottomNavigationScrollableChanged,
-                    onBack = { onDestinationSelected(AppDestination.Home) }
+                    onBack = onBackToHome
                 )
             }
             composable(AppDestination.LocateTag.route) {
-                LocateTagScreen(onBack = { onDestinationSelected(AppDestination.Home) })
+                LocateTagScreen(onBack = onBackToHome)
             }
             composable(AppDestination.Connect.route) {
-                ConnectScreen(onBack = { onDestinationSelected(AppDestination.Home) })
+                ConnectScreen(onBack = onBackToHome)
             }
         }
     }

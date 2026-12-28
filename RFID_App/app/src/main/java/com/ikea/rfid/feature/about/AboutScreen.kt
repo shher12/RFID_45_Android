@@ -19,7 +19,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -42,6 +41,7 @@ import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.contract.AboutEffect
 import com.ikea.rfid.feature.about.contract.AboutEvent
 import com.ikea.rfid.feature.about.contract.AboutState
+import com.ikea.rfid.view.components.ScreenHeader
 import kotlinx.coroutines.flow.collect
 
 @Composable
@@ -116,23 +116,7 @@ private fun AboutContent(
             .fillMaxSize()
             .background(colorResource(R.color.ikeaBackground))
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colorResource(R.color.ikeaBlue))
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = stringResource(R.string.about),
-                color = colorResource(R.color.ikeaWhite),
-                style = MaterialTheme.typography.titleLarge
-            )
-            TextButton(onClick = onBack) {
-                Text(stringResource(R.string.home), color = colorResource(R.color.ikeaYellow))
-            }
-        }
+        ScreenHeader(titleRes = R.string.about, onBack = onBack)
 
         Column(
             modifier = Modifier
