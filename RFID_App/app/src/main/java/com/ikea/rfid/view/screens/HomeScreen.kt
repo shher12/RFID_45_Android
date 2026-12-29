@@ -1,4 +1,4 @@
-package com.ikea.rfid.view.screens
+package com.ikea.rfid.feature.home
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -29,18 +29,15 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ikea.rfid.R
 import com.ikea.rfid.navigation.AppDestination
-
-private val Navy = Color(0xFF09245A)
-private val Blue = Color(0xFF0067B1)
-private val Yellow = Color(0xFFFFD817)
-private val Green = Color(0xFF008000)
-private val Red = Color(0xFFC62828)
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun HomeScreen(
@@ -52,13 +49,20 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FC))
+            .background(colorResource(R.color.ikeaBackground))
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .background(Brush.horizontalGradient(listOf(Color(0xFF0879C7), Color(0xFF00549A))))
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            colorResource(R.color.ikeaBlue),
+                            colorResource(R.color.colorPrimaryDark)
+                        )
+                    )
+                )
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -66,12 +70,12 @@ fun HomeScreen(
                 modifier = Modifier
                     .size(width = 62.dp, height = 30.dp)
                     .clip(CircleShape)
-                    .background(Yellow),
+                    .background(colorResource(R.color.ikeaYellow)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = stringResource(R.string.ikea_brand),
-                    color = Blue,
+                    color = colorResource(R.color.ikeaBlue),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Black
                 )
@@ -79,7 +83,7 @@ fun HomeScreen(
             Text(
                 text = stringResource(R.string.app_name),
                 modifier = Modifier.padding(start = 12.dp),
-                color = Color.White,
+                color = colorResource(R.color.ikeaWhite),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -91,7 +95,9 @@ fun HomeScreen(
                 .padding(horizontal = 12.dp)
         ) {
             Spacer(modifier = Modifier.height(14.dp))
-            val statusColor = if (isReaderConnected) Green else Red
+            val statusColor = colorResource(
+                if (isReaderConnected) R.color.ikeaSuccess else R.color.ikeaError
+            )
             Surface(
                 onClick = onReaderStatusClicked,
                 enabled = !isReaderConnected,
@@ -99,7 +105,10 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .height(38.dp),
                 shape = RoundedCornerShape(9.dp),
-                color = if (isReaderConnected) Color(0xFFE4F4E9) else Color(0xFFFCE8E8)
+                color = colorResource(
+                    if (isReaderConnected) R.color.ikeaSuccessBackground
+                    else R.color.ikeaErrorBackground
+                )
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp),
@@ -114,7 +123,7 @@ fun HomeScreen(
                     ) {
                         Text(
                             text = if (isReaderConnected) "✓" else "×",
-                            color = Color.White,
+                            color = colorResource(R.color.ikeaWhite),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -135,7 +144,7 @@ fun HomeScreen(
             Text(
                 text = stringResource(R.string.choose_an_action),
                 modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
-                color = Navy,
+                color = colorResource(R.color.ikeaNavy),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -152,7 +161,7 @@ fun HomeScreen(
                                 .weight(1f)
                                 .height(104.dp),
                             shape = RoundedCornerShape(12.dp),
-                            color = Color.White,
+                            color = colorResource(R.color.ikeaWhite),
                             shadowElevation = 2.dp
                         ) {
                             Column(
@@ -165,12 +174,12 @@ fun HomeScreen(
                                 ActionIcon(
                                     destination = destination,
                                     modifier = Modifier.size(36.dp),
-                                    color = Blue
+                                    color = colorResource(R.color.ikeaBlue)
                                 )
                                 Text(
                                     text = stringResource(destination.titleRes),
                                     modifier = Modifier.padding(top = 8.dp),
-                                    color = Color(0xFF17243A),
+                                    color = colorResource(R.color.ikeaText),
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -190,7 +199,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(bottom = 14.dp),
-                color = Color(0xFF52617A),
+                color = colorResource(R.color.ikeaSecondaryText),
                 fontSize = 11.sp
             )
         }
@@ -242,25 +251,23 @@ private fun ActionIcon(
                 }
                 drawPath(check, color, style = stroke)
             }
-            AppDestination.SearchPalette -> {
-                repeat(3) { index ->
-                    val top = height * (0.12f + index * 0.25f)
-                    val layer = Path().apply {
-                        moveTo(width * 0.5f, top)
-                        lineTo(width * 0.9f, top + height * 0.18f)
-                        lineTo(width * 0.5f, top + height * 0.36f)
-                        lineTo(width * 0.1f, top + height * 0.18f)
-                        close()
-                    }
-                    drawPath(layer, color, style = stroke)
-                }
+            AppDestination.About -> {
+                drawCircle(color, radius = width * 0.4f, center = Offset(width * 0.5f, height * 0.5f), style = stroke)
+                drawCircle(color, radius = width * 0.045f, center = Offset(width * 0.5f, height * 0.28f))
+                drawLine(
+                    color,
+                    Offset(width * 0.5f, height * 0.43f),
+                    Offset(width * 0.5f, height * 0.7f),
+                    strokeWidth = stroke.width,
+                    cap = StrokeCap.Round
+                )
             }
             AppDestination.LocateTag -> {
                 val pin = Path().apply {
                     moveTo(width * 0.5f, height * 0.92f)
                     quadraticTo(width * 0.14f, height * 0.52f, width * 0.14f, height * 0.38f)
                     arcTo(
-                        rect = androidx.compose.ui.geometry.Rect(
+                        rect = Rect(
                             width * 0.14f,
                             height * 0.08f,
                             width * 0.86f,
@@ -286,10 +293,10 @@ private fun ActionIcon(
                 drawCircle(color, width * 0.12f, Offset(width * 0.5f, height * 0.5f), style = stroke)
                 repeat(8) { index ->
                     val angle = Math.toRadians(index * 45.0)
-                    val innerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.36f
-                    val innerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.36f
-                    val outerX = width * 0.5f + kotlin.math.cos(angle).toFloat() * width * 0.48f
-                    val outerY = height * 0.5f + kotlin.math.sin(angle).toFloat() * height * 0.48f
+                    val innerX = width * 0.5f + cos(angle).toFloat() * width * 0.36f
+                    val innerY = height * 0.5f + sin(angle).toFloat() * height * 0.36f
+                    val outerX = width * 0.5f + cos(angle).toFloat() * width * 0.48f
+                    val outerY = height * 0.5f + sin(angle).toFloat() * height * 0.48f
                     drawLine(color, Offset(innerX, innerY), Offset(outerX, outerY), strokeWidth = stroke.width, cap = StrokeCap.Round)
                 }
             }
@@ -319,7 +326,7 @@ private fun HomeScreenPreview() {
         destinations = listOf(
             AppDestination.WriteTag,
             AppDestination.ValidateTag,
-            AppDestination.SearchPalette,
+            AppDestination.About,
             AppDestination.LocateTag,
             AppDestination.Settings,
             AppDestination.Connect
