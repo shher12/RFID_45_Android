@@ -15,17 +15,17 @@ import com.ikea.rfid.feature.validate.contract.ValidateTagEvent
 import com.ikea.rfid.view.components.ScreenHeader
 
 @Composable
-fun ValidateTagRoute(onBackToHome: () -> Unit) {
+fun ValidateTagRoute(onBackToHome: () -> Unit, modifier: Modifier = Modifier) {
     val validateTagViewModel: ValidateTagViewModel = viewModel()
     CollectBackToHomeEffect(validateTagViewModel.effects, onBackToHome)
-    ValidateTagScreen(validateTagViewModel)
+    ValidateTagScreen(validateTagViewModel, modifier = modifier)
 }
 
 @Composable
-fun ValidateTagScreen(viewModel: ValidateTagViewModel) {
+fun ValidateTagScreen(viewModel: ValidateTagViewModel, modifier: Modifier = Modifier) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(colorResource(R.color.ikeaBackground))
     ) {
