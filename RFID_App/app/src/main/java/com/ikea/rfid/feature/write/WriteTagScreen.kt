@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ikea.rfid.R
@@ -33,4 +34,10 @@ fun WriteTagScreen(viewModel: WriteTagViewModel) {
             onBack = { viewModel.onEvent(WriteTagEvent.BackClicked) }
         )
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun WriteTagScreenPreview() {
+    WriteTagScreen(viewModel = WriteTagViewModel())
 }

@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ikea.rfid.R
 import com.ikea.rfid.navigation.AppDestination
@@ -108,4 +109,22 @@ fun HomeScreen(
             )
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeScreenPreview() {
+    HomeScreen(
+        destinations = listOf(
+            AppDestination.WriteTag,
+            AppDestination.ValidateTag,
+            AppDestination.About,
+            AppDestination.LocateTag,
+            AppDestination.Settings,
+            AppDestination.Connect
+        ),
+        isReaderConnected = false,
+        onDestinationSelected = {},
+        onReaderStatusClicked = {}
+    )
 }
