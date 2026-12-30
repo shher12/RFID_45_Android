@@ -23,17 +23,17 @@ import com.ikea.rfid.navigation.AppDestination
 import com.ikea.rfid.navigation.AppNavigation
 
 class HomeActivity : ComponentActivity() {
-    private val app: MyApplication
+    private val myApplication: MyApplication
         get() = application as MyApplication
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        app.initializeRfidManager(this)
+        myApplication.initializeRfidManager(this)
 
         setContent {
             val homeViewModel: HomeViewModel = viewModel()
             val state = homeViewModel.state.collectAsStateWithLifecycle().value
-            val readerConnected = app.readerConnected.collectAsStateWithLifecycle().value
+            val readerConnected = myApplication.readerConnected.collectAsStateWithLifecycle().value
             val navController = rememberNavController()
             val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -98,6 +98,6 @@ class HomeActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        app.updateReaderConnectionState()
+        myApplication.updateReaderConnectionState()
     }
 }
