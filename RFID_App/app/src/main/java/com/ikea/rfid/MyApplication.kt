@@ -8,6 +8,8 @@ import com.honeywell.rfidservice.ConnectionState
 import com.honeywell.rfidservice.RfidManager
 import com.honeywell.rfidservice.TriggerMode
 import com.honeywell.rfidservice.rfid.RfidReader
+import com.ikea.rfid.feature.connect.data.HoneywellRfidDeviceRepository
+import com.ikea.rfid.feature.connect.domain.RfidDeviceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -18,8 +20,13 @@ class MyApplication : Application() {
     var mEPCSelected: String = ""
     var mInLocateMode: Boolean = false
     private var rfidManagerCreationStarted = false
+    private val _rfidManagerState = MutableStateFlow<RfidManager?>(null)
+    val rfidManagerState = _rfidManagerState.asStateFlow()
     private val _readerConnected = MutableStateFlow(false)
     val readerConnected = _readerConnected.asStateFlow()
+    val rfidDeviceRepository: RfidDeviceRepository by lazy {
+        HoneywellRfidDeviceRepository(this, this)
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -72,13 +79,15 @@ class MyApplication : Application() {
             override fun onCreated(rfidManager: RfidManager) {
                 rfidMgr = rfidManager
                 rfidMgr.addEventListener(rfidEventListener)
+                _rfidManagerState.value = rfidManager
                 updateReaderConnectionState()
             }
         })
     }
 
     fun updateReaderConnectionState() {
-        _readerConnected.value = ::rfidMgr.isInitialized && rfidMgr.isConnected()
+        _readerConnected.value = ::rfidMgr.isInitialized &&
+            rfidMgr.isConnected() && rfidMgr.readerAvailable()
     }
 
     private val rfidEventListener: EventListener = object : EventListener {

@@ -3,6 +3,8 @@ package com.ikea.rfid.feature
 import com.ikea.rfid.feature.connect.ConnectViewModel
 import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
+import com.ikea.rfid.feature.connect.domain.RfidDevice
+import com.ikea.rfid.feature.connect.domain.RfidDeviceRepository
 import com.ikea.rfid.feature.locate.LocateTagViewModel
 import com.ikea.rfid.feature.locate.contract.LocateTagEffect
 import com.ikea.rfid.feature.locate.contract.LocateTagEvent
@@ -18,15 +20,18 @@ import com.ikea.rfid.feature.write.contract.WriteTagEvent
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class FeatureBackNavigationViewModelTest {
     @Test
-    fun backEventsEmitNavigationEffects() = runBlocking {
+    fun backEventsEmitNavigationEffects() = runTest {
         val settings = SettingsViewModel()
         assertEffect(settings.effects, SettingsEffect.NavigateBackToHome) {
             settings.onEvent(SettingsEvent.BackClicked)
@@ -37,7 +42,7 @@ class FeatureBackNavigationViewModelTest {
             locateTag.onEvent(LocateTagEvent.BackClicked)
         }
 
-        val connect = ConnectViewModel()
+        val connect = ConnectViewModel(BackNavigationRepository(), backgroundScope)
         assertEffect(connect.effects, ConnectEffect.NavigateBackToHome) {
             connect.onEvent(ConnectEvent.BackClicked)
         }
@@ -45,6 +50,18 @@ class FeatureBackNavigationViewModelTest {
         val validateTag = ValidateTagViewModel()
         assertEffect(validateTag.effects, ValidateTagEffect.NavigateBackToHome) {
             validateTag.onEvent(ValidateTagEvent.BackClicked)
+        }
+
+        private class BackNavigationRepository : RfidDeviceRepository {
+            override val connectedDevice = MutableStateFlow<RfidDevice?>(null)
+            override fun isBluetoothSupported() = true
+            override fun isBluetoothEnabled() = true
+            override suspend fun initialize() = Unit
+            override fun pairedDevices() = emptyList<RfidDevice>()
+            override fun scanDevices(): Flow<RfidDevice> = emptyFlow()
+            override suspend fun connect(device: RfidDevice) = Unit
+            override suspend fun cancelConnection() = Unit
+            override suspend fun disconnect() = Unit
         }
 
         val writeTag = WriteTagViewModel()

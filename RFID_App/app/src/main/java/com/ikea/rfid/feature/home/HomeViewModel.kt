@@ -91,7 +91,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun connectReader() {
-        // Honeywell data-collection connection flow will be added here.
+        navigate(AppDestination.Connect)
     }
 
     private companion object {
