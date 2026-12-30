@@ -28,13 +28,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.AboutRoute
+import com.ikea.rfid.feature.connect.ConnectRoute
 import com.ikea.rfid.feature.home.contract.HomeState
-import com.ikea.rfid.view.screens.ConnectScreen
 import com.ikea.rfid.feature.home.HomeScreen
-import com.ikea.rfid.view.screens.LocateTagScreen
-import com.ikea.rfid.view.screens.SettingsScreen
-import com.ikea.rfid.view.screens.ValidateTagScreen
-import com.ikea.rfid.view.screens.WriteTagScreen
+import com.ikea.rfid.feature.locate.LocateTagRoute
+import com.ikea.rfid.feature.settings.SettingsRoute
+import com.ikea.rfid.feature.validate.ValidateTagRoute
+import com.ikea.rfid.feature.write.WriteTagRoute
 
 private val tabDestinations = listOf(
     AppDestination.Home,
@@ -52,8 +52,6 @@ fun AppNavigation(
     onBackToHome: () -> Unit,
     onReaderStatusClicked: () -> Unit,
     onScreenChanged: (AppDestination) -> Unit,
-    onDraftChanged: (AppDestination, String) -> Unit,
-    onBottomNavigationScrollableChanged: (Boolean) -> Unit,
     onConfirmNavigation: () -> Unit,
     onDismissNavigation: () -> Unit
 ) {
@@ -89,34 +87,22 @@ fun AppNavigation(
                 )
             }
             composable(AppDestination.WriteTag.route) {
-                WriteTagScreen(
-                    draft = homeState.drafts[AppDestination.WriteTag].orEmpty(),
-                    onDraftChanged = { onDraftChanged(AppDestination.WriteTag, it) },
-                    onBack = onBackToHome
-                )
+                WriteTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.ValidateTag.route) {
-                ValidateTagScreen(
-                    draft = homeState.drafts[AppDestination.ValidateTag].orEmpty(),
-                    onDraftChanged = { onDraftChanged(AppDestination.ValidateTag, it) },
-                    onBack = onBackToHome
-                )
+                ValidateTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.About.route) {
-                AboutRoute(onBack = onBackToHome)
+                AboutRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.Settings.route) {
-                SettingsScreen(
-                    isBottomNavigationScrollable = homeState.isBottomNavigationScrollable,
-                    onBottomNavigationScrollableChanged = onBottomNavigationScrollableChanged,
-                    onBack = onBackToHome
-                )
+                SettingsRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.LocateTag.route) {
-                LocateTagScreen(onBack = onBackToHome)
+                LocateTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.Connect.route) {
-                ConnectScreen(onBack = onBackToHome)
+                ConnectRoute(onBackToHome = onBackToHome)
             }
         }
     }

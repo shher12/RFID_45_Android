@@ -35,8 +35,8 @@
     <string name="about_support_section">Support</string>
     <string name="about_support_email">Email: %1$s</string>
     <string name="about_support_phone">Phone: %1$s</string>
-    <string name="about_support_email_value" translatable="false">Not configured</string>
-    <string name="about_support_phone_value" translatable="false">Not configured</string>
+    <string name="about_support_email_value">Not configured</string>
+    <string name="about_support_phone_value">Not configured</string>
     <string name="about_contacts_configuration_note">Support contacts are not configured. Add your approved local support email and phone in app/src/main/res/values/strings.xml.</string>
     <string name="email_support">Email support</string>
     <string name="call_support">Call support</string>
