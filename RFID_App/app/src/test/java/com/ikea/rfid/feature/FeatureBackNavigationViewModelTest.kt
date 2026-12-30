@@ -3,8 +3,8 @@ package com.ikea.rfid.feature
 import com.ikea.rfid.feature.connect.ConnectViewModel
 import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
-import com.ikea.rfid.feature.connect.domain.RfidDevice
-import com.ikea.rfid.feature.connect.domain.RfidDeviceRepository
+import com.ikea.rfid.rfid.domain.RfidDevice
+import com.ikea.rfid.rfid.domain.RfidDeviceRepository
 import com.ikea.rfid.feature.locate.LocateTagViewModel
 import com.ikea.rfid.feature.locate.contract.LocateTagEffect
 import com.ikea.rfid.feature.locate.contract.LocateTagEvent
@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -52,22 +51,22 @@ class FeatureBackNavigationViewModelTest {
             validateTag.onEvent(ValidateTagEvent.BackClicked)
         }
 
-        private class BackNavigationRepository : RfidDeviceRepository {
-            override val connectedDevice = MutableStateFlow<RfidDevice?>(null)
-            override fun isBluetoothSupported() = true
-            override fun isBluetoothEnabled() = true
-            override suspend fun initialize() = Unit
-            override fun pairedDevices() = emptyList<RfidDevice>()
-            override fun scanDevices(): Flow<RfidDevice> = emptyFlow()
-            override suspend fun connect(device: RfidDevice) = Unit
-            override suspend fun cancelConnection() = Unit
-            override suspend fun disconnect() = Unit
-        }
-
         val writeTag = WriteTagViewModel()
         assertEffect(writeTag.effects, WriteTagEffect.NavigateBackToHome) {
             writeTag.onEvent(WriteTagEvent.BackClicked)
         }
+    }
+
+    private class BackNavigationRepository : RfidDeviceRepository {
+        override val connectedDevice = MutableStateFlow<RfidDevice?>(null)
+        override fun isBluetoothSupported() = true
+        override fun isBluetoothEnabled() = true
+        override suspend fun initialize() = Unit
+        override fun pairedDevices() = emptyList<RfidDevice>()
+        override fun scanDevices(): Flow<RfidDevice> = emptyFlow()
+        override suspend fun connect(device: RfidDevice) = Unit
+        override suspend fun cancelConnection() = Unit
+        override suspend fun disconnect() = Unit
     }
 
     private suspend fun <Effect> assertEffect(

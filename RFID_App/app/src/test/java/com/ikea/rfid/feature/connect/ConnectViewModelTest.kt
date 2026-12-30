@@ -4,10 +4,10 @@ import com.ikea.rfid.R
 import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
 import com.ikea.rfid.feature.connect.contract.ConnectStatus
-import com.ikea.rfid.feature.connect.domain.RfidConnectionException
-import com.ikea.rfid.feature.connect.domain.RfidConnectionFailure
-import com.ikea.rfid.feature.connect.domain.RfidDevice
-import com.ikea.rfid.feature.connect.domain.RfidDeviceRepository
+import com.ikea.rfid.rfid.domain.RfidConnectionException
+import com.ikea.rfid.rfid.domain.RfidConnectionFailure
+import com.ikea.rfid.rfid.domain.RfidDevice
+import com.ikea.rfid.rfid.domain.RfidDeviceRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -23,6 +25,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class ConnectViewModelTest {
     @Test
     fun permissionAndBluetoothStatesGateDiscovery() = runTest {
@@ -74,6 +77,53 @@ class ConnectViewModelTest {
     }
 
     @Test
+    fun permissionGrantedDiscoversCompatibleDevicesAndDeduplicatesResults() = runTest {
+        val repository = FakeRepository()
+        val firstDevice = RfidDevice("IH45", "00:11", isPaired = false)
+        val duplicate = firstDevice.copy(name = "IH45 updated")
+        repository.scanFlow = flowOf(firstDevice, duplicate)
+        val viewModel = newViewModel(repository, backgroundScope)
+
+        openScreenWithBluetooth(viewModel)
+        repository.scanFinished.await()
+        runCurrent()
+
+        assertTrue(viewModel.state.value.hasBluetoothPermissions)
+        assertTrue(viewModel.state.value.scanCompleted)
+        assertEquals(listOf(duplicate), viewModel.state.value.discoveredDevices)
+    }
+
+    @Test
+    fun completedScanWithNoResultsShowsEmptyState() = runTest {
+        val repository = FakeRepository()
+        val viewModel = newViewModel(repository, backgroundScope)
+
+        openScreenWithBluetooth(viewModel)
+        repository.scanFinished.await()
+        runCurrent()
+
+        assertTrue(viewModel.state.value.scanCompleted)
+        assertTrue(viewModel.state.value.pairedDevices.isEmpty())
+        assertTrue(viewModel.state.value.discoveredDevices.isEmpty())
+    }
+
+    @Test
+    fun scanStopsAfterConfiguredTimeout() = runTest {
+        val repository = FakeRepository().apply {
+            scanFlow = flow { awaitCancellation() }
+        }
+        val viewModel = newViewModel(repository, backgroundScope)
+
+        openScreenWithBluetooth(viewModel)
+        repository.scanStarted.await()
+        advanceTimeBy(ConnectViewModel.SCAN_TIMEOUT_MILLIS)
+        runCurrent()
+
+        assertFalse(viewModel.state.value.isScanning)
+        assertTrue(viewModel.state.value.scanCompleted)
+    }
+
+    @Test
     fun connectionFailureRetrySuccessDisconnectAndUnexpectedDisconnectUpdateState() = runTest {
         val repository = FakeRepository().apply {
             connectionFailure = RfidConnectionFailure.TIMEOUT
@@ -115,7 +165,6 @@ class ConnectViewModelTest {
     fun repeatedSearchDoesNotStartAnotherActiveScan() = runTest {
         val repository = FakeRepository().apply {
             scanFlow = flow {
-                scanCount++
                 awaitCancellation()
             }
         }
@@ -138,11 +187,22 @@ class ConnectViewModelTest {
         scope: CoroutineScope
     ) = ConnectViewModel(repository, scope)
 
+    private fun openScreenWithBluetooth(viewModel: ConnectViewModel) {
+        viewModel.onEvent(
+            ConnectEvent.ScreenOpened(
+                hasPermissions = true,
+                isBluetoothSupported = true,
+                isBluetoothEnabled = true
+            )
+        )
+    }
+
     private class FakeRepository : RfidDeviceRepository {
         override val connectedDevice = MutableStateFlow<RfidDevice?>(null)
         var connectionFailure: RfidConnectionFailure? = null
         var scanCount = 0
         val scanStarted = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val scanFinished = kotlinx.coroutines.CompletableDeferred<Unit>()
         var scanFlow: Flow<RfidDevice> = emptyFlow()
 
         override fun isBluetoothSupported() = true
@@ -152,7 +212,11 @@ class ConnectViewModelTest {
         override fun scanDevices(): Flow<RfidDevice> = flow {
             scanCount++
             scanStarted.complete(Unit)
-            scanFlow.collect { emit(it) }
+            try {
+                scanFlow.collect { emit(it) }
+            } finally {
+                scanFinished.complete(Unit)
+            }
         }
 
         override suspend fun connect(device: RfidDevice) {
