@@ -9,7 +9,7 @@ import com.honeywell.rfidservice.RfidManager
 import com.honeywell.rfidservice.TriggerMode
 import com.honeywell.rfidservice.rfid.RfidReader
 import com.ikea.rfid.rfid.data.HoneywellRfidDeviceRepository
-import com.ikea.rfid.rfid.domain.RfidDeviceRepository
+import com.ikea.rfid.rfid.domain.repository.RfidDeviceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 

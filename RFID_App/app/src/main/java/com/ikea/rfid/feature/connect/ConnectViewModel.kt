@@ -7,10 +7,10 @@ import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
 import com.ikea.rfid.feature.connect.contract.ConnectState
 import com.ikea.rfid.feature.connect.contract.ConnectStatus
-import com.ikea.rfid.feature.connect.domain.RfidConnectionException
-import com.ikea.rfid.feature.connect.domain.RfidConnectionFailure
-import com.ikea.rfid.feature.connect.domain.RfidDevice
-import com.ikea.rfid.feature.connect.domain.RfidDeviceRepository
+import com.ikea.rfid.rfid.domain.model.RfidConnectionException
+import com.ikea.rfid.rfid.domain.model.RfidConnectionFailure
+import com.ikea.rfid.rfid.domain.model.RfidDevice
+import com.ikea.rfid.rfid.domain.repository.RfidDeviceRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

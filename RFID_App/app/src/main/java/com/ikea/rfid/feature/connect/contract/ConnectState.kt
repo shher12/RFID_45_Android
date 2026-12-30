@@ -1,7 +1,7 @@
 package com.ikea.rfid.feature.connect.contract
 
 import com.ikea.rfid.R
-import com.ikea.rfid.feature.connect.domain.RfidDevice
+import com.ikea.rfid.rfid.domain.model.RfidDevice
 
 enum class ConnectStatus {
     DISCONNECTED,

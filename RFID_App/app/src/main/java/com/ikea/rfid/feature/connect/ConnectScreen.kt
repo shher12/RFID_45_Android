@@ -60,21 +60,20 @@ import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
 import com.ikea.rfid.feature.connect.contract.ConnectState
 import com.ikea.rfid.feature.connect.contract.ConnectStatus
-import com.ikea.rfid.feature.connect.domain.RfidDevice
+import com.ikea.rfid.rfid.domain.model.RfidDevice
 import com.ikea.rfid.view.components.ScreenHeader
-import kotlinx.coroutines.flow.collect
 
 @Composable
 fun ConnectRoute(onBackToHome: () -> Unit) {
     val context = LocalContext.current
     val activity = context as? Activity
-    val app = context.applicationContext as MyApplication
+    val myApplication = context.applicationContext as MyApplication
     val bluetoothAdapter = remember {
         context.getSystemService(BluetoothManager::class.java)?.adapter
     }
-    val factory = remember(app) {
+    val factory = remember(myApplication) {
         viewModelFactory {
-            initializer { ConnectViewModel(app.rfidDeviceRepository) }
+            initializer { ConnectViewModel(myApplication.rfidDeviceRepository) }
         }
     }
     val connectViewModel: ConnectViewModel = viewModel(factory = factory)

@@ -1,6 +1,6 @@
 package com.ikea.rfid.feature.connect.contract
 
-import com.ikea.rfid.feature.connect.domain.RfidDevice
+import com.ikea.rfid.rfid.domain.model.RfidDevice
 
 sealed interface ConnectEvent {
     data object BackClicked : ConnectEvent
