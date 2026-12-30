@@ -3,8 +3,8 @@ package com.ikea.rfid.feature
 import com.ikea.rfid.feature.connect.ConnectViewModel
 import com.ikea.rfid.feature.connect.contract.ConnectEffect
 import com.ikea.rfid.feature.connect.contract.ConnectEvent
-import com.ikea.rfid.rfid.domain.RfidDevice
-import com.ikea.rfid.rfid.domain.RfidDeviceRepository
+import com.ikea.rfid.rfid.domain.model.RfidDevice
+import com.ikea.rfid.rfid.domain.model.RfidDeviceRepository
 import com.ikea.rfid.feature.locate.LocateTagViewModel
 import com.ikea.rfid.feature.locate.contract.LocateTagEffect
 import com.ikea.rfid.feature.locate.contract.LocateTagEvent
