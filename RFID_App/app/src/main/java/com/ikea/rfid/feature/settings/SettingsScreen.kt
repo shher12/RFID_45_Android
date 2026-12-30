@@ -15,17 +15,17 @@ import com.ikea.rfid.feature.settings.contract.SettingsEvent
 import com.ikea.rfid.view.components.ScreenHeader
 
 @Composable
-fun SettingsRoute(onBackToHome: () -> Unit) {
+fun SettingsRoute(onBackToHome: () -> Unit, modifier: Modifier = Modifier) {
     val settingsViewModel: SettingsViewModel = viewModel()
     CollectBackToHomeEffect(settingsViewModel.effects, onBackToHome)
-    SettingsScreen(settingsViewModel)
+    SettingsScreen(settingsViewModel, modifier = modifier)
 }
 
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel) {
+fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(colorResource(R.color.ikeaBackground))
     ) {
