@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">IKEA RFID Scan</string>
+    <string name="home">Hem</string>
+    <string name="encode_tab">Skriv</string>
+    <string name="check_tab">Kontrollera</string>
+    <string name="about">Om</string>
+    <string name="encode_rfid">Skriv RFID</string>
+    <string name="validate_rfid">Validera RFID</string>
+    <string name="locate_tag">Hitta tagg</string>
+    <string name="settings">Inställningar</string>
+    <string name="connect">Anslut</string>
+    <string name="connect_rfid_reader">Anslut RFID-läsare</string>
+    <string name="connect_device">Anslut enhet</string>
+    <string name="device_list">Enhetslista</string>
+    <string name="search">Sök</string>
+    <string name="connected_device">Ansluten enhet</string>
+    <string name="previously_paired_devices">Tidigare parkopplade enheter</string>
+    <string name="nearby_devices">Enheter i närheten</string>
+    <string name="paired">Parkopplad</string>
+    <string name="available">Tillgänglig</string>
+    <string name="connecting_to_reader">Ansluter till RFID-läsaren...</string>
+    <string name="no_rfid_devices_found">Inga RFID-enheter hittades.</string>
+    <string name="rfid_device_discovery_guidance">Kontrollera att IH45-läsaren är påslagen, inom räckhåll och synlig. Sök sedan igen.</string>
+    <string name="retry">Försök igen</string>
+    <string name="bluetooth_enable_title">Bluetooth är avstängt</string>
+    <string name="bluetooth_enable_message">Aktivera Bluetooth för att ansluta enheter.</string>
+    <string name="bluetooth_disabled">Bluetooth är avstängt. Aktivera det för att söka efter RFID-läsare.</string>
+    <string name="turn_on_bluetooth">Aktivera Bluetooth</string>
+    <string name="bluetooth_not_supported">Den här enheten har inte stöd för Bluetooth.</string>
+    <string name="bluetooth_permission_explanation">Bluetooth-åtkomst krävs för att hitta IH45-läsare i närheten och ansluta till en vald läsare.</string>
+    <string name="bluetooth_permission_required">Bluetooth-åtkomst krävs. Ge behörighet för att söka efter RFID-läsare.</string>
+    <string name="bluetooth_permission_settings_hint">Bluetooth-behörigheten har nekats permanent. Öppna appinställningarna och tillåt enheter i närheten.</string>
+    <string name="grant_bluetooth_permission">Ge Bluetooth-åtkomst</string>
+    <string name="open_app_settings">Öppna appinställningar</string>
+    <string name="bluetooth_scan_failed">Det gick inte att söka efter RFID-läsare. Kontrollera Bluetooth och försök igen.</string>
+    <string name="rfid_connection_failed">Det gick inte att ansluta till läsaren. Kontrollera att den är påslagen och i närheten och försök igen.</string>
+    <string name="rfid_initialization_failed">Läsaren anslöts men kunde inte initieras för RFID-funktioner.</string>
+    <string name="rfid_connection_timeout">Läsaren svarade inte i tid. Flytta den närmare och försök igen.</string>
+    <string name="rfid_connection_lost">Anslutningen till läsaren bröts oväntat.</string>
+    <string name="rfid_disconnect_failed">Det gick inte att koppla från RFID-läsaren. Försök igen.</string>
+    <string name="rfid_manager_unavailable">RFID-tjänsten är inte redo. Försök igen.</string>
+    <string name="reader_connected">Läsaren är ansluten</string>
+    <string name="reader_disconnected_tap_to_connect">Läsaren är frånkopplad · Tryck för att ansluta</string>
+    <string name="choose_an_action">Välj en åtgärd</string>
+    <string name="store_operations_version">Butiksfunktioner • v1.0</string>
+    <string name="back_to_home">Tillbaka till startsidan</string>
+    <string name="unsaved_changes_title">Vill du ignorera ändringarna?</string>
+    <string name="unsaved_changes_message">Du har osparade ändringar på den här skärmen. Vill du lämna den och ignorera ändringarna?</string>
+    <string name="discard_changes">Ignorera</string>
+    <string name="cancel">Avbryt</string>
+    <string name="about_app_section">Program</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_usage_rules_section">Användningsregler och ansvarsfriskrivning</string>
+    <string name="about_usage_disclaimer">Använd endast appen med behörighet och följ butikens aktuella rutiner för RFID, datahantering och integritet. Koda endast data som är godkänd för verksamheten. Ange inte personuppgifter eller känslig information. Appen är ett arbetsverktyg och ersätter inte IKEA:s officiella policyer, utbildning eller lokala lagkrav. Kontrollera vilka regler som gäller med din chef innan du använder appen.</string>
+    <string name="about_help_section">Användningshjälp</string>
+    <string name="about_help_step">%1$d. %2$s</string>
+    <string name="about_support_section">Support</string>
+    <string name="about_support_email">E-post: %1$s</string>
+    <string name="about_support_phone">Telefon: %1$s</string>
+    <string name="about_support_email_value">Ej konfigurerad</string>
+    <string name="about_support_phone_value">Ej konfigurerad</string>
+    <string name="about_contacts_configuration_note">Supportkontakter är inte konfigurerade. Lägg till godkänd lokal supportadress och telefon i app/src/main/res/values/strings.xml.</string>
+    <string name="email_support">Skicka e-post till supporten</string>
+    <string name="call_support">Ring supporten</string>
+    <string name="no_email_app_found">Det finns ingen e-postapp tillgänglig.</string>
+    <string name="no_phone_app_found">Det finns ingen telefonapp tillgänglig.</string>
+    <string-array name="about_usage_help">
+        <item>Anslut den godkända RFID-läsaren och kontrollera att anslutningsstatusen visas som ansluten.</item>
+        <item>Välj Skriv för att ange en godkänd EPC eller Kontrollera för att validera en EPC enligt butikens rutiner.</item>
+        <item>Granska alla angivna data innan du fortsätter och använd Inställningar för att granska läsarens konfiguration.</item>
+        <item>Om läsaren kopplas från eller en åtgärd misslyckas ska du avbryta och följa butikens supportrutin.</item>
+    </string-array>
+</resources>

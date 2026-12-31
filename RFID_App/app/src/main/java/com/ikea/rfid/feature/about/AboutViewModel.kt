@@ -29,6 +29,7 @@ class AboutViewModel(initialState: AboutState) : ViewModel() {
                     publishEffect(AboutEffect.OpenSupportPhone(currentState.supportPhone))
                 }
             }
+            AboutEvent.BackClicked -> publishEffect(AboutEffect.NavigateBackToHome)
         }
     }
 

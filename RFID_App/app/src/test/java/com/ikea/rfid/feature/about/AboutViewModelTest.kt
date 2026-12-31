@@ -63,6 +63,18 @@ class AboutViewModelTest {
     }
 
     @Test
+    fun backClickedEmitsNavigationEffect() = runBlocking {
+        val viewModel = AboutViewModel(aboutState())
+        val effect = async(start = CoroutineStart.UNDISPATCHED) {
+            viewModel.effects.first()
+        }
+
+        viewModel.onEvent(AboutEvent.BackClicked)
+
+        assertEquals(AboutEffect.NavigateBackToHome, effect.await())
+    }
+
+    @Test
     fun invalidSupportDetailsEmitNoEffects() = runBlocking {
         val invalidEmailViewModel = AboutViewModel(aboutState(email = "invalid"))
         val invalidPhoneViewModel = AboutViewModel(aboutState(phone = "Not configured"))

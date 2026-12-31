@@ -21,13 +21,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.AboutRoute
+import com.ikea.rfid.feature.connect.ConnectRoute
 import com.ikea.rfid.feature.home.contract.HomeState
 import com.ikea.rfid.feature.setting.AntennaStrengthScreen
 import com.ikea.rfid.view.screens.ConnectScreen
@@ -36,12 +39,16 @@ import com.ikea.rfid.view.screens.LocateTagScreen
 import com.ikea.rfid.feature.setting.SettingsScreen
 import com.ikea.rfid.view.screens.ValidateTagScreen
 import com.ikea.rfid.view.screens.WriteTagScreen
+import com.ikea.rfid.feature.locate.LocateTagRoute
+import com.ikea.rfid.feature.settings.SettingsRoute
+import com.ikea.rfid.feature.validate.ValidateTagRoute
+import com.ikea.rfid.feature.write.WriteTagRoute
 
 private val tabDestinations = listOf(
     AppDestination.Home,
     AppDestination.WriteTag,
     AppDestination.ValidateTag,
-    AppDestination.About,
+    AppDestination.LocateTag,
     AppDestination.Settings
 )
 
@@ -50,10 +57,9 @@ fun AppNavigation(
     navController: NavHostController,
     homeState: HomeState,
     onDestinationSelected: (AppDestination) -> Unit,
+    onBackToHome: () -> Unit,
     onReaderStatusClicked: () -> Unit,
     onScreenChanged: (AppDestination) -> Unit,
-    onDraftChanged: (AppDestination, String) -> Unit,
-    onBottomNavigationScrollableChanged: (Boolean) -> Unit,
     onConfirmNavigation: () -> Unit,
     onDismissNavigation: () -> Unit
 ) {
@@ -93,21 +99,13 @@ fun AppNavigation(
                 )
             }
             composable(AppDestination.WriteTag.route) {
-                WriteTagScreen(
-                    draft = homeState.drafts[AppDestination.WriteTag].orEmpty(),
-                    onDraftChanged = { onDraftChanged(AppDestination.WriteTag, it) },
-                    onBack = { onDestinationSelected(AppDestination.Home) }
-                )
+                WriteTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.ValidateTag.route) {
-                ValidateTagScreen(
-                    draft = homeState.drafts[AppDestination.ValidateTag].orEmpty(),
-                    onDraftChanged = { onDraftChanged(AppDestination.ValidateTag, it) },
-                    onBack = { onDestinationSelected(AppDestination.Home) }
-                )
+                ValidateTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.About.route) {
-                AboutRoute(onBack = { onDestinationSelected(AppDestination.Home) })
+                AboutRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.Settings.route) {
                 SettingsScreen(
@@ -123,10 +121,10 @@ fun AppNavigation(
                 AntennaStrengthScreen(onBack = { navController.popBackStack() })
             }
             composable(AppDestination.LocateTag.route) {
-                LocateTagScreen(onBack = { onDestinationSelected(AppDestination.Home) })
+                LocateTagRoute(onBackToHome = onBackToHome)
             }
             composable(AppDestination.Connect.route) {
-                ConnectScreen(onBack = { onDestinationSelected(AppDestination.Home) })
+                ConnectRoute(onBackToHome = onBackToHome)
             }
         }
     }
@@ -202,3 +200,18 @@ private val AppDestination.tabIcon: String
         AppDestination.LocateTag -> "⌖"
         AppDestination.Connect -> "↔"
     }
+
+@Preview(showBackground = true)
+@Composable
+private fun AppNavigationPreview() {
+    AppNavigation(
+        navController = rememberNavController(),
+        homeState = HomeState(),
+        onDestinationSelected = {},
+        onBackToHome = {},
+        onReaderStatusClicked = {},
+        onScreenChanged = {},
+        onConfirmNavigation = {},
+        onDismissNavigation = {}
+    )
+}

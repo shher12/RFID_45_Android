@@ -40,7 +40,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun HomeScreen(
+fun HomeScreenOld(
     destinations: List<AppDestination>,
     isReaderConnected: Boolean,
     onDestinationSelected: (AppDestination) -> Unit,

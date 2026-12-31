@@ -31,6 +31,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun onEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.DestinationSelected -> requestNavigation(event.destination)
+            HomeEvent.BackToHomeClicked -> requestNavigation(AppDestination.Home)
             is HomeEvent.ScreenChanged -> {
                 _state.value = _state.value.copy(currentDestination = event.destination)
             }
@@ -90,7 +91,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun connectReader() {
-        // Honeywell data-collection connection flow will be added here.
+        navigate(AppDestination.Connect)
     }
 
     private companion object {

@@ -1,6 +1,5 @@
 package com.ikea.rfid.rfid
 
-import android.util.Log
 import com.honeywell.rfidservice.rfid.Region
 import com.honeywell.rfidservice.rfid.RfidReader
 import com.honeywell.rfidservice.rfid.RfidReaderException
@@ -10,6 +9,7 @@ import org.json.JSONObject
 import java.lang.ref.WeakReference
 import com.honeywell.rfidservice.rfid.Gen2
 import com.ikea.rfid.navigation.NavigationConstants
+import com.ikea.rfid.utils.RfidLog
 
 class WorkMode private constructor() {
     var currentScenario: Int = MODE_ANTI_INTERENCE
@@ -37,7 +37,7 @@ class WorkMode private constructor() {
             return updateRegion(mode, rfidReader)
         }
         val modeObj = getModeInternal(mode, rfidReader) ?: return false
-        Log.i(TAG, "enableMode Mode =" + modeObj.toString() + " mode=" + mode)
+        RfidLog.info(TAG, "RFID work mode selection requested")
         this.currentScenario = mode
         try {
             if (null != rfidReader) {

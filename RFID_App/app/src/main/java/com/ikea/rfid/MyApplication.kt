@@ -8,18 +8,29 @@ import com.honeywell.rfidservice.ConnectionState
 import com.honeywell.rfidservice.RfidManager
 import com.honeywell.rfidservice.TriggerMode
 import com.honeywell.rfidservice.rfid.RfidReader
+import com.ikea.rfid.rfid.data.HoneywellRfidDeviceRepository
+import com.ikea.rfid.rfid.domain.repository.RfidDeviceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class MyApplication : Application() {
-    lateinit var rfidMgr: RfidManager
+    lateinit var rfidManager: RfidManager
     var mRfidReader: RfidReader? = null
     var macAddress: String? = null
+
     var mEPCSelected: String = ""
     var mInLocateMode: Boolean = false
     private var rfidManagerCreationStarted = false
+
+    private val _rfidManagerState = MutableStateFlow<RfidManager?>(null)
+    val rfidManagerState = _rfidManagerState.asStateFlow()
+
     private val _readerConnected = MutableStateFlow(false)
     val readerConnected = _readerConnected.asStateFlow()
+
+    val rfidDeviceRepository: RfidDeviceRepository by lazy {
+        HoneywellRfidDeviceRepository(this, this)
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -28,27 +39,27 @@ class MyApplication : Application() {
 
     @JvmOverloads
     fun checkIsRFIDReady(showToast: Boolean = true): Boolean {
-        if (!::rfidMgr.isInitialized) {
+        if (!::rfidManager.isInitialized) {
             if (showToast) {
                 Toast.makeText(this, "RFID manager is not ready!", Toast.LENGTH_SHORT).show()
             }
             return false
         }
-        if (rfidMgr.connectionState !== ConnectionState.STATE_CONNECTED) {
+        if (rfidManager.connectionState !== ConnectionState.STATE_CONNECTED) {
             if (showToast) {
                 Toast.makeText(this, "Device is not Connected!", Toast.LENGTH_SHORT)
                     .show()
             }
             return false
         }
-        if (!rfidMgr.readerAvailable()) {
+        if (!rfidManager.readerAvailable()) {
             if (showToast) {
                 Toast.makeText(this, "Reader is null!", Toast.LENGTH_SHORT)
                     .show()
             }
             return false
         }
-        if (rfidMgr.triggerMode !== TriggerMode.RFID) {
+        if (rfidManager.triggerMode !== TriggerMode.RFID) {
             if (showToast) {
                 Toast.makeText(
                     this, "Current mode is not RFID mode!",
@@ -61,7 +72,7 @@ class MyApplication : Application() {
     }
 
     fun initializeRfidManager(context: Context) {
-        if (::rfidMgr.isInitialized) {
+        if (::rfidManager.isInitialized) {
             updateReaderConnectionState()
             return
         }
@@ -70,15 +81,17 @@ class MyApplication : Application() {
 
         RfidManager.create(context.applicationContext, object : RfidManager.CreatedCallback {
             override fun onCreated(rfidManager: RfidManager) {
-                rfidMgr = rfidManager
-                rfidMgr.addEventListener(rfidEventListener)
+                this@MyApplication.rfidManager = rfidManager
+                rfidManager.addEventListener(rfidEventListener)
+                _rfidManagerState.value = rfidManager
                 updateReaderConnectionState()
             }
         })
     }
 
     fun updateReaderConnectionState() {
-        _readerConnected.value = ::rfidMgr.isInitialized && rfidMgr.isConnected()
+        _readerConnected.value = ::rfidManager.isInitialized &&
+            rfidManager.isConnected && rfidManager.readerAvailable()
     }
 
     private val rfidEventListener: EventListener = object : EventListener {

@@ -19,7 +19,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -42,10 +41,11 @@ import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.contract.AboutEffect
 import com.ikea.rfid.feature.about.contract.AboutEvent
 import com.ikea.rfid.feature.about.contract.AboutState
+import com.ikea.rfid.view.components.ScreenHeader
 import kotlinx.coroutines.flow.collect
 
 @Composable
-fun AboutRoute(onBack: () -> Unit) {
+fun AboutRoute(onBackToHome: () -> Unit) {
     val context = LocalContext.current
     val initialState = remember(context) {
         AboutState(
@@ -63,19 +63,23 @@ fun AboutRoute(onBack: () -> Unit) {
         }
     }
     val aboutViewModel: AboutViewModel = viewModel(factory = factory)
-    AboutScreen(viewModel = aboutViewModel, onBack = onBack)
+    AboutScreen(viewModel = aboutViewModel, onBackToHome = onBackToHome)
 }
 
 @Composable
-fun AboutScreen(viewModel: AboutViewModel, onBack: () -> Unit) {
+fun AboutScreen(viewModel: AboutViewModel, onBackToHome: () -> Unit) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(viewModel, lifecycleOwner, context) {
+    LaunchedEffect(viewModel, lifecycleOwner, context, onBackToHome) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             viewModel.effects.collect { effect ->
                 val intent = when (effect) {
+                    AboutEffect.NavigateBackToHome -> {
+                        onBackToHome()
+                        return@collect
+                    }
                     is AboutEffect.OpenSupportEmail -> Intent(
                         Intent.ACTION_SENDTO,
                         Uri.fromParts("mailto", effect.email, null)
@@ -89,6 +93,7 @@ fun AboutScreen(viewModel: AboutViewModel, onBack: () -> Unit) {
                     context.startActivity(intent)
                 } catch (_: ActivityNotFoundException) {
                     val message = when (effect) {
+                        AboutEffect.NavigateBackToHome -> return@collect
                         is AboutEffect.OpenSupportEmail -> R.string.no_email_app_found
                         is AboutEffect.OpenSupportPhone -> R.string.no_phone_app_found
                     }
@@ -100,39 +105,24 @@ fun AboutScreen(viewModel: AboutViewModel, onBack: () -> Unit) {
 
     AboutContent(
         state = state,
-        onEvent = viewModel::onEvent,
-        onBack = onBack
+        onEvent = viewModel::onEvent
     )
 }
 
 @Composable
 private fun AboutContent(
     state: AboutState,
-    onEvent: (AboutEvent) -> Unit,
-    onBack: () -> Unit
+    onEvent: (AboutEvent) -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(colorResource(R.color.ikeaBackground))
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colorResource(R.color.ikeaBlue))
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = stringResource(R.string.about),
-                color = colorResource(R.color.ikeaWhite),
-                style = MaterialTheme.typography.titleLarge
-            )
-            TextButton(onClick = onBack) {
-                Text(stringResource(R.string.home), color = colorResource(R.color.ikeaYellow))
-            }
-        }
+        ScreenHeader(
+            titleRes = R.string.about,
+            onBack = { onEvent(AboutEvent.BackClicked) }
+        )
 
         Column(
             modifier = Modifier
@@ -254,7 +244,6 @@ private fun AboutScreenPreview() {
             supportEmail = "Not configured",
             supportPhone = "Not configured"
         ),
-        onEvent = {},
-        onBack = {}
+        onEvent = {}
     )
 }

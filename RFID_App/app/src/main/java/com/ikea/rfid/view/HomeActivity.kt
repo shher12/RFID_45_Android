@@ -7,15 +7,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.res.colorResource
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
-import androidx.compose.ui.res.colorResource
-import com.ikea.rfid.R
 import com.ikea.rfid.MyApplication
+import com.ikea.rfid.R
 import com.ikea.rfid.feature.home.HomeViewModel
 import com.ikea.rfid.feature.home.contract.HomeEffect
 import com.ikea.rfid.feature.home.contract.HomeEvent
@@ -23,34 +23,33 @@ import com.ikea.rfid.navigation.AppDestination
 import com.ikea.rfid.navigation.AppNavigation
 
 class HomeActivity : ComponentActivity() {
-    private val app: MyApplication
+    private val myApplication: MyApplication
         get() = application as MyApplication
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        app.initializeRfidManager(this)
+        myApplication.initializeRfidManager(this)
 
         setContent {
             val homeViewModel: HomeViewModel = viewModel()
             val state = homeViewModel.state.collectAsStateWithLifecycle().value
-            val readerConnected = app.readerConnected.collectAsStateWithLifecycle().value
+            val readerConnected = myApplication.readerConnected.collectAsStateWithLifecycle().value
             val navController = rememberNavController()
             val lifecycleOwner = LocalLifecycleOwner.current
 
             LaunchedEffect(homeViewModel, readerConnected) {
-                homeViewModel.onEvent(
-                    HomeEvent.ReaderConnectionChanged(readerConnected)
-                )
+                homeViewModel.onEvent(HomeEvent.ReaderConnectionChanged(readerConnected))
             }
 
             LaunchedEffect(homeViewModel, navController, lifecycleOwner) {
                 lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                     homeViewModel.effects.collect { effect ->
                         when (effect) {
-                            is HomeEffect.Navigate -> navController.navigate(effect.destination.route) {
-                                popUpTo(AppDestination.Home.route)
-                                launchSingleTop = true
-                            }
+                            is HomeEffect.Navigate ->
+                                navController.navigate(effect.destination.route) {
+                                    popUpTo(AppDestination.Home.route)
+                                    launchSingleTop = true
+                                }
                         }
                     }
                 }
@@ -76,19 +75,14 @@ class HomeActivity : ComponentActivity() {
                         onDestinationSelected = { destination ->
                             homeViewModel.onEvent(HomeEvent.DestinationSelected(destination))
                         },
+                        onBackToHome = {
+                            homeViewModel.onEvent(HomeEvent.BackToHomeClicked)
+                        },
                         onReaderStatusClicked = {
                             homeViewModel.onEvent(HomeEvent.ReaderStatusClicked)
                         },
                         onScreenChanged = { destination ->
                             homeViewModel.onEvent(HomeEvent.ScreenChanged(destination))
-                        },
-                        onDraftChanged = { destination, value ->
-                            homeViewModel.onEvent(HomeEvent.DraftChanged(destination, value))
-                        },
-                        onBottomNavigationScrollableChanged = { enabled ->
-                            homeViewModel.onEvent(
-                                HomeEvent.BottomNavigationScrollableChanged(enabled)
-                            )
                         },
                         onConfirmNavigation = {
                             homeViewModel.onEvent(HomeEvent.ConfirmNavigation)
@@ -104,6 +98,6 @@ class HomeActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        app.updateReaderConnectionState()
+        myApplication.updateReaderConnectionState()
     }
 }
