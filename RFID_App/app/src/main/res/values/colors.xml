@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#008577</color>
-    <color name="colorPrimaryDark">#00574B</color>
-    <color name="colorAccent">#D81B60</color>
+    <color name="colorPrimary">#0058A4</color>
+    <color name="colorPrimaryDark">#003B7A</color>
+    <color name="colorAccent">#FFDA1A</color>
 
     <color name="colorWhite">#FFFFFF</color>
     <color name="colorTagInvItem1">#FFFFFF</color>
     <color name="colorTagInvItem2">#F7F7F7</color>
+    <color name="ikeaBlue">#0058A4</color>
+    <color name="ikeaNavy">#09245A</color>
+    <color name="ikeaYellow">#FFDA1A</color>
+    <color name="ikeaWhite">#FFFFFF</color>
+    <color name="ikeaBackground">#F7F9FC</color>
+    <color name="ikeaText">#17243A</color>
+    <color name="ikeaSecondaryText">#52617A</color>
+    <color name="ikeaSuccess">#008000</color>
+    <color name="ikeaError">#C62828</color>
+    <color name="ikeaSuccessBackground">#E4F4E9</color>
+    <color name="ikeaErrorBackground">#FCE8E8</color>
 </resources>
