@@ -10,7 +10,6 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.pm.PackageManager
 import android.os.Build
-import android.util.Log
 import androidx.core.content.ContextCompat
 import com.honeywell.rfidservice.EventListener
 import com.honeywell.rfidservice.RfidManager
@@ -21,6 +20,7 @@ import com.ikea.rfid.rfid.domain.model.RfidConnectionException
 import com.ikea.rfid.rfid.domain.model.RfidConnectionFailure
 import com.ikea.rfid.rfid.domain.model.RfidDevice
 import com.ikea.rfid.rfid.domain.repository.RfidDeviceRepository
+import com.ikea.rfid.utils.RfidLog
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -147,10 +147,10 @@ class HoneywellRfidDeviceRepository(
                 scanner.stopScan(scanCallback)
             } catch (_: SecurityException) {
                 // Permissions can be revoked while the scan is active.
-                Log.e(TAG, "Bluetooth permissions revoked during scan")
+                RfidLog.error(TAG, "Bluetooth permissions revoked during scan")
             } catch (_: IllegalStateException) {
                 // The adapter can be disabled while the scan is active.
-                Log.e(TAG, "Bluetooth adapter disabled during scan")
+                RfidLog.error(TAG, "Bluetooth adapter disabled during scan")
             }
         }
     }
