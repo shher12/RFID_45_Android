@@ -31,8 +31,9 @@ class ConnectViewModel(
     scope: CoroutineScope? = null
 ) : ViewModel() {
     private val coroutineScope = scope ?: viewModelScope
-    private val _state = MutableStateFlow(ConnectState())
-    val state = _state.asStateFlow()
+
+    private val _connectState = MutableStateFlow(ConnectState())
+    val state = _connectState.asStateFlow()
 
     private val effectChannel = Channel<ConnectEffect>(Channel.BUFFERED)
     val effects = effectChannel.receiveAsFlow()
@@ -67,21 +68,21 @@ class ConnectViewModel(
             ConnectEvent.OpenAppSettingsClicked ->
                 publishEffect(ConnectEffect.OpenApplicationSettings)
             ConnectEvent.BluetoothEnableConfirmed -> {
-                _state.value = _state.value.copy(showBluetoothEnableDialog = false)
+                _connectState.value = _connectState.value.copy(showBluetoothEnableDialog = false)
                 publishEffect(ConnectEffect.RequestBluetoothEnable)
             }
             ConnectEvent.BluetoothEnableCancelled ->
-                _state.value = _state.value.copy(showBluetoothEnableDialog = false)
+                _connectState.value = _connectState.value.copy(showBluetoothEnableDialog = false)
             is ConnectEvent.BluetoothStateChanged -> onBluetoothStateChanged(event.isEnabled)
             ConnectEvent.SearchClicked,
             ConnectEvent.RetryClicked -> onRetryOrSearch()
             is ConnectEvent.DeviceDiscovered -> addDevice(event.device)
             ConnectEvent.ScanFinished -> {
-                _state.value = _state.value.copy(isScanning = false, scanCompleted = true)
+                _connectState.value = _connectState.value.copy(isScanning = false, scanCompleted = true)
             }
             is ConnectEvent.ScanFailed -> {
                 scanJob = null
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     isScanning = false,
                     scanCompleted = true,
                     errorMessageRes = event.messageRes,
@@ -92,20 +93,20 @@ class ConnectViewModel(
             ConnectEvent.DisconnectClicked -> disconnectDevice()
             ConnectEvent.CancelConnectionClicked -> cancelConnection()
             is ConnectEvent.ConnectionChanged -> {
-                _state.value = if (event.device == null) {
-                    _state.value.copy(
+                _connectState.value = if (event.device == null) {
+                    _connectState.value.copy(
                         connectedDevice = null,
                         connectingDevice = null,
-                        connectionStatus = if (_state.value.connectionStatus ==
+                        connectionStatus = if (_connectState.value.connectionStatus ==
                             ConnectStatus.CONNECTED
                         ) {
                             ConnectStatus.DISCONNECTED
                         } else {
-                            _state.value.connectionStatus
+                            _connectState.value.connectionStatus
                         }
                     )
                 } else {
-                    _state.value.copy(
+                    _connectState.value.copy(
                         connectedDevice = event.device,
                         connectingDevice = null,
                         connectionStatus = ConnectStatus.CONNECTED,
@@ -116,7 +117,7 @@ class ConnectViewModel(
             }
             is ConnectEvent.ConnectionFailed -> {
                 connectionJob = null
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     connectionStatus = ConnectStatus.CONNECTION_FAILED,
                     connectingDevice = null,
                     failedDevice = event.device,
@@ -127,28 +128,28 @@ class ConnectViewModel(
     }
 
     private fun onScreenOpened(event: ConnectEvent.ScreenOpened) {
-        _state.value = _state.value.copy(
+        _connectState.value = _connectState.value.copy(
             isBluetoothSupported = event.isBluetoothSupported,
             isBluetoothEnabled = event.isBluetoothEnabled,
             hasBluetoothPermissions = event.hasPermissions,
             isPermissionDenied = false
         )
         if (!event.isBluetoothSupported) {
-            _state.value = _state.value.copy(
+            _connectState.value = _connectState.value.copy(
                 errorMessageRes = R.string.bluetooth_not_supported,
                 scanCompleted = true
             )
         } else if (!event.hasPermissions) {
             publishEffect(ConnectEffect.RequestBluetoothPermissions)
         } else if (!event.isBluetoothEnabled) {
-            _state.value = _state.value.copy(showBluetoothEnableDialog = true)
+            _connectState.value = _connectState.value.copy(showBluetoothEnableDialog = true)
         } else {
             startScan()
         }
     }
 
     private fun onPermissionsResult(event: ConnectEvent.PermissionsResult) {
-        _state.value = _state.value.copy(
+        _connectState.value = _connectState.value.copy(
             hasBluetoothPermissions = event.granted,
             isPermissionDenied = !event.granted,
             isPermissionPermanentlyDenied = !event.granted && event.permanentlyDenied,
@@ -156,18 +157,18 @@ class ConnectViewModel(
             else R.string.bluetooth_permission_required
         )
         if (event.granted) {
-            if (_state.value.isBluetoothEnabled) startScan()
-            else _state.value = _state.value.copy(showBluetoothEnableDialog = true)
+            if (_connectState.value.isBluetoothEnabled) startScan()
+            else _connectState.value = _connectState.value.copy(showBluetoothEnableDialog = true)
         }
     }
 
     private fun onBluetoothStateChanged(enabled: Boolean) {
-        val previous = _state.value.isBluetoothEnabled
-        _state.value = _state.value.copy(isBluetoothEnabled = enabled)
+        val previous = _connectState.value.isBluetoothEnabled
+        _connectState.value = _connectState.value.copy(isBluetoothEnabled = enabled)
         if (!enabled) {
             scanJob?.cancel()
             scanJob = null
-            val connectingDevice = _state.value.connectingDevice
+            val connectingDevice = _connectState.value.connectingDevice
             if (connectingDevice != null) {
                 connectionJob?.cancel()
                 connectionJob = null
@@ -177,12 +178,12 @@ class ConnectViewModel(
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Exception) {
-                        _state.value = _state.value.copy(
+                        _connectState.value = _connectState.value.copy(
                             errorMessageRes = R.string.rfid_connection_failed
                         )
                     }
                 }
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     isScanning = false,
                     connectionStatus = ConnectStatus.CONNECTION_FAILED,
                     connectingDevice = null,
@@ -190,23 +191,23 @@ class ConnectViewModel(
                     errorMessageRes = R.string.bluetooth_disabled
                 )
             } else {
-                _state.value = _state.value.copy(isScanning = false)
+                _connectState.value = _connectState.value.copy(isScanning = false)
             }
-        } else if (!previous && _state.value.hasBluetoothPermissions) {
+        } else if (!previous && _connectState.value.hasBluetoothPermissions) {
             startScan()
         }
     }
 
     private fun onRetryOrSearch() {
-        val state = _state.value
+        val state = _connectState.value
         when {
-            !state.isBluetoothSupported -> _state.value = state.copy(
+            !state.isBluetoothSupported -> _connectState.value = state.copy(
                 errorMessageRes = R.string.bluetooth_not_supported
             )
             !state.hasBluetoothPermissions ->
                 publishEffect(ConnectEffect.RequestBluetoothPermissions)
             !state.isBluetoothEnabled ->
-                _state.value = state.copy(showBluetoothEnableDialog = true)
+                _connectState.value = state.copy(showBluetoothEnableDialog = true)
             state.isScanning -> Unit
             state.connectionStatus == ConnectStatus.CONNECTION_FAILED &&
                 state.failedDevice != null -> connectDevice(state.failedDevice)
@@ -215,15 +216,15 @@ class ConnectViewModel(
     }
 
     private fun startScan() {
-        if (_state.value.isScanning ||
-            !_state.value.hasBluetoothPermissions ||
-            !_state.value.isBluetoothEnabled ||
-            !_state.value.isBluetoothSupported
+        if (_connectState.value.isScanning ||
+            !_connectState.value.hasBluetoothPermissions ||
+            !_connectState.value.isBluetoothEnabled ||
+            !_connectState.value.isBluetoothSupported
         ) {
             return
         }
         scanJob?.cancel()
-        _state.value = _state.value.copy(
+        _connectState.value = _connectState.value.copy(
             isScanning = true,
             scanCompleted = false,
             discoveredDevices = emptyList(),
@@ -232,7 +233,7 @@ class ConnectViewModel(
         scanJob = coroutineScope.launch {
             try {
                 val paired = withContext(Dispatchers.IO) { repository.pairedDevices() }
-                _state.value = _state.value.copy(pairedDevices = paired.distinctByAddress())
+                _connectState.value = _connectState.value.copy(pairedDevices = paired.distinctByAddress())
                 withTimeout(SCAN_TIMEOUT_MILLIS) {
                     repository.scanDevices().collect { device ->
                         onEvent(ConnectEvent.DeviceDiscovered(device))
@@ -263,7 +264,7 @@ class ConnectViewModel(
     }
 
     private fun addDevice(device: RfidDevice) {
-        val current = _state.value
+        val current = _connectState.value
         val paired = current.pairedDevices.toMutableList()
         val discovered = current.discoveredDevices.toMutableList()
         val matchingPairedIndex = paired.indexOfFirst {
@@ -277,14 +278,14 @@ class ConnectViewModel(
             discovered.removeAll { it.address.equals(device.address, ignoreCase = true) }
             discovered.add(device)
         }
-        _state.value = current.copy(
+        _connectState.value = current.copy(
             pairedDevices = paired,
             discoveredDevices = discovered
         )
     }
 
     private fun connectDevice(device: RfidDevice) {
-        val current = _state.value
+        val current = _connectState.value
         if (current.connectionStatus == ConnectStatus.CONNECTING ||
             current.connectedDevice != null ||
             !current.hasBluetoothPermissions
@@ -295,12 +296,12 @@ class ConnectViewModel(
             return
         }
         if (!current.isBluetoothEnabled) {
-            _state.value = current.copy(showBluetoothEnableDialog = true)
+            _connectState.value = current.copy(showBluetoothEnableDialog = true)
             return
         }
         scanJob?.cancel()
         scanJob = null
-        _state.value = current.copy(
+        _connectState.value = current.copy(
             isScanning = false,
             connectionStatus = ConnectStatus.CONNECTING,
             connectingDevice = device,
@@ -332,11 +333,11 @@ class ConnectViewModel(
     }
 
     private fun disconnectDevice() {
-        if (_state.value.connectionStatus == ConnectStatus.CONNECTING) return
+        if (_connectState.value.connectionStatus == ConnectStatus.CONNECTING) return
         coroutineScope.launch {
             try {
                 repository.disconnect()
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     connectedDevice = null,
                     connectionStatus = ConnectStatus.DISCONNECTED,
                     errorMessageRes = null
@@ -344,7 +345,7 @@ class ConnectViewModel(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     errorMessageRes = R.string.rfid_disconnect_failed
                 )
             }
@@ -352,7 +353,7 @@ class ConnectViewModel(
     }
 
     private fun cancelConnection() {
-        val device = _state.value.connectingDevice
+        val device = _connectState.value.connectingDevice
         connectionJob?.cancel()
         connectionJob = null
         coroutineScope.launch {
@@ -361,11 +362,11 @@ class ConnectViewModel(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                _state.value = _state.value.copy(
+                _connectState.value = _connectState.value.copy(
                     errorMessageRes = R.string.rfid_connection_failed
                 )
             }
-            _state.value = _state.value.copy(
+            _connectState.value = _connectState.value.copy(
                 connectionStatus = ConnectStatus.DISCONNECTED,
                 connectingDevice = null,
                 failedDevice = null,
@@ -373,7 +374,7 @@ class ConnectViewModel(
             )
         }
         if (device == null) {
-            _state.value = _state.value.copy(connectionStatus = ConnectStatus.DISCONNECTED)
+            _connectState.value = _connectState.value.copy(connectionStatus = ConnectStatus.DISCONNECTED)
         }
     }
 

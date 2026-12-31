@@ -64,7 +64,7 @@ import com.ikea.rfid.rfid.domain.model.RfidDevice
 import com.ikea.rfid.view.components.ScreenHeader
 
 @Composable
-fun ConnectRoute(onBackToHome: () -> Unit) {
+fun ConnectRoute(onBackToHome: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val activity = context as? Activity
     val myApplication = context.applicationContext as MyApplication
@@ -77,11 +77,11 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
         }
     }
     val connectViewModel: ConnectViewModel = viewModel(factory = factory)
-    val state = connectViewModel.state.collectAsStateWithLifecycle().value
+    val connectState = connectViewModel.state.collectAsStateWithLifecycle().value
     val lifecycleOwner = LocalLifecycleOwner.current
+
     var permissionRequestAttempted by rememberSaveable { mutableStateOf(false) }
     var permissionRequestWasRepeated by remember { mutableStateOf(false) }
-
     val requiredPermissions = remember { requiredBluetoothPermissions() }
     fun hasRequiredPermissions(): Boolean = requiredPermissions.all {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
@@ -93,13 +93,16 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
         permissionRequestAttempted = true
         val granted = hasRequiredPermissions()
         val permanentlyDenied = !granted &&
-            permissionRequestWasRepeated &&
-            activity != null &&
-            requiredPermissions.any { permission ->
-                ContextCompat.checkSelfPermission(context, permission) !=
-                    PackageManager.PERMISSION_GRANTED &&
-                    !ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
-            }
+                permissionRequestWasRepeated &&
+                activity != null &&
+                requiredPermissions.any { permission ->
+                    ContextCompat.checkSelfPermission(context, permission) !=
+                            PackageManager.PERMISSION_GRANTED &&
+                            !ActivityCompat.shouldShowRequestPermissionRationale(
+                                activity,
+                                permission
+                            )
+                }
         connectViewModel.onEvent(
             ConnectEvent.PermissionsResult(
                 granted = granted,
@@ -111,7 +114,7 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
         ActivityResultContracts.StartActivityForResult()
     ) {
         connectViewModel.onEvent(
-            ConnectEvent.BluetoothStateChanged(bluetoothIsEnabled(bluetoothAdapter))
+            ConnectEvent.BluetoothStateChanged(isBluetoothEnabled(bluetoothAdapter))
         )
     }
 
@@ -120,7 +123,7 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
             ConnectEvent.ScreenOpened(
                 hasPermissions = hasRequiredPermissions(),
                 isBluetoothSupported = bluetoothAdapter != null,
-                isBluetoothEnabled = bluetoothIsEnabled(bluetoothAdapter)
+                isBluetoothEnabled = isBluetoothEnabled(bluetoothAdapter)
             )
         )
     }
@@ -138,7 +141,7 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
                     )
                 }
                 connectViewModel.onEvent(
-                    ConnectEvent.BluetoothStateChanged(bluetoothIsEnabled(bluetoothAdapter))
+                    ConnectEvent.BluetoothStateChanged(isBluetoothEnabled(bluetoothAdapter))
                 )
             }
         }
@@ -155,17 +158,19 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
                     permissionRequestAttempted = true
                     val missingPermissions = requiredPermissions.filterNot { permission ->
                         ContextCompat.checkSelfPermission(context, permission) ==
-                            PackageManager.PERMISSION_GRANTED
+                                PackageManager.PERMISSION_GRANTED
                     }.toTypedArray()
                     if (missingPermissions.isNotEmpty()) {
                         permissionLauncher.launch(missingPermissions)
                     }
                 }
+
                 ConnectEffect.RequestBluetoothEnable -> {
                     bluetoothEnableLauncher.launch(
                         Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
                     )
                 }
+
                 ConnectEffect.OpenApplicationSettings -> {
                     context.startActivity(
                         Intent(
@@ -178,41 +183,42 @@ fun ConnectRoute(onBackToHome: () -> Unit) {
         }
     }
 
-    ConnectContent(state = state, onEvent = connectViewModel::onEvent)
+    ConnectContent(connectState = connectState, onEvent = connectViewModel::onEvent)
 
 }
 
-private fun bluetoothIsEnabled(adapter: BluetoothAdapter?): Boolean = try {
+private fun isBluetoothEnabled(adapter: BluetoothAdapter?): Boolean = try {
     adapter?.isEnabled == true
 } catch (_: SecurityException) {
     false
 }
 
 @Composable
-fun ConnectScreen(viewModel: ConnectViewModel) {
+fun ConnectScreen(viewModel: ConnectViewModel, modifier: Modifier = Modifier) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    ConnectContent(state = state, onEvent = viewModel::onEvent)
+    ConnectContent(connectState = state, onEvent = viewModel::onEvent, modifier = modifier)
 }
 
 @Composable
 private fun ConnectContent(
-    state: ConnectState,
-    onEvent: (ConnectEvent) -> Unit
+    connectState: ConnectState,
+    onEvent: (ConnectEvent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val connectedAddress = state.connectedDevice?.address
-    val pairedDevices = state.pairedDevices.filterNot {
-        it.address.equals(connectedAddress, ignoreCase = true)
+    val connectedDeviceAddress = connectState.connectedDevice?.address
+    val pairedDevices = connectState.pairedDevices.filterNot {
+        it.address.equals(connectedDeviceAddress, ignoreCase = true)
     }
-    val discoveredDevices = state.discoveredDevices.filterNot { device ->
-        device.address.equals(connectedAddress, ignoreCase = true) ||
-            pairedDevices.any { it.address.equals(device.address, ignoreCase = true) }
+    val discoveredDevices = connectState.discoveredDevices.filterNot { device ->
+        device.address.equals(connectedDeviceAddress, ignoreCase = true) ||
+                pairedDevices.any { it.address.equals(device.address, ignoreCase = true) }
     }
-    val shouldShowEmpty = state.hasBluetoothPermissions &&
-        state.isBluetoothEnabled &&
-        !state.isScanning &&
-        state.scanCompleted &&
-        state.connectedDevice == null &&
-        !state.hasDevices
+    val shouldShowEmptyList = connectState.hasBluetoothPermissions &&
+            connectState.isBluetoothEnabled &&
+            !connectState.isScanning &&
+            connectState.scanCompleted &&
+            connectState.connectedDevice == null &&
+            !connectState.hasDevices
 
     Column(
         modifier = Modifier
@@ -220,7 +226,7 @@ private fun ConnectContent(
             .background(colorResource(R.color.ikeaBackground))
     ) {
         ScreenHeader(
-            titleRes = state.titleRes,
+            titleRes = connectState.titleRes,
             onBack = { onEvent(ConnectEvent.BackClicked) }
         )
 
@@ -238,10 +244,10 @@ private fun ConnectContent(
             )
             TextButton(
                 onClick = { onEvent(ConnectEvent.SearchClicked) },
-                enabled = !state.isScanning &&
-                    state.connectionStatus != ConnectStatus.CONNECTING &&
-                    state.hasBluetoothPermissions &&
-                    state.isBluetoothEnabled
+                enabled = !connectState.isScanning &&
+                        connectState.connectionStatus != ConnectStatus.CONNECTING &&
+                        connectState.hasBluetoothPermissions &&
+                        connectState.isBluetoothEnabled
             ) {
                 Text(
                     text = stringResource(R.string.search),
@@ -250,7 +256,7 @@ private fun ConnectContent(
             }
         }
 
-        if (state.isScanning) {
+        if (connectState.isScanning) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -277,7 +283,7 @@ private fun ConnectContent(
                 .padding(horizontal = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            state.errorMessageRes?.let { errorRes ->
+            connectState.errorMessageRes?.let { errorRes ->
                 item(key = "connection_error") {
                     MessageCard(
                         message = stringResource(errorRes),
@@ -286,14 +292,14 @@ private fun ConnectContent(
                 }
             }
 
-            if (!state.isBluetoothSupported) {
+            if (!connectState.isBluetoothSupported) {
                 item(key = "bluetooth_unsupported") {
                     MessageCard(
                         message = stringResource(R.string.bluetooth_not_supported),
                         isError = true
                     )
                 }
-            } else if (!state.hasBluetoothPermissions) {
+            } else if (!connectState.hasBluetoothPermissions) {
                 item(key = "permission_required") {
                     MessageCard(
                         message = stringResource(R.string.bluetooth_permission_explanation),
@@ -302,7 +308,7 @@ private fun ConnectContent(
                     Button(
                         onClick = {
                             onEvent(
-                                if (state.isPermissionPermanentlyDenied) {
+                                if (connectState.isPermissionPermanentlyDenied) {
                                     ConnectEvent.OpenAppSettingsClicked
                                 } else {
                                     ConnectEvent.RequestPermissionsClicked
@@ -315,7 +321,7 @@ private fun ConnectContent(
                     ) {
                         Text(
                             stringResource(
-                                if (state.isPermissionPermanentlyDenied) {
+                                if (connectState.isPermissionPermanentlyDenied) {
                                     R.string.open_app_settings
                                 } else {
                                     R.string.grant_bluetooth_permission
@@ -323,7 +329,7 @@ private fun ConnectContent(
                             )
                         )
                     }
-                    if (state.isPermissionPermanentlyDenied) {
+                    if (connectState.isPermissionPermanentlyDenied) {
                         Text(
                             text = stringResource(R.string.bluetooth_permission_settings_hint),
                             modifier = Modifier.padding(top = 8.dp),
@@ -332,7 +338,7 @@ private fun ConnectContent(
                         )
                     }
                 }
-            } else if (state.isBluetoothSupported && !state.isBluetoothEnabled) {
+            } else if (connectState.isBluetoothSupported && !connectState.isBluetoothEnabled) {
                 item(key = "bluetooth_disabled") {
                     MessageCard(
                         message = stringResource(R.string.bluetooth_disabled),
@@ -349,7 +355,7 @@ private fun ConnectContent(
                 }
             }
 
-            state.connectedDevice?.let { device ->
+            connectState.connectedDevice?.let { device ->
                 item(key = "connected_header") {
                     SectionHeader(text = stringResource(R.string.connected_device))
                 }
@@ -372,7 +378,7 @@ private fun ConnectContent(
                     DeviceCard(
                         device = device,
                         isConnected = false,
-                        isConnecting = state.connectingDevice == device,
+                        isConnecting = connectState.connectingDevice == device,
                         onConnect = { onEvent(ConnectEvent.ConnectDeviceClicked(device)) },
                         onDisconnect = { onEvent(ConnectEvent.DisconnectClicked) }
                     )
@@ -387,14 +393,14 @@ private fun ConnectContent(
                     DeviceCard(
                         device = device,
                         isConnected = false,
-                        isConnecting = state.connectingDevice == device,
+                        isConnecting = connectState.connectingDevice == device,
                         onConnect = { onEvent(ConnectEvent.ConnectDeviceClicked(device)) },
                         onDisconnect = { onEvent(ConnectEvent.DisconnectClicked) }
                     )
                 }
             }
 
-            if (state.connectionStatus == ConnectStatus.CONNECTING) {
+            if (connectState.connectionStatus == ConnectStatus.CONNECTING) {
                 item(key = "connecting") {
                     MessageCard(
                         message = stringResource(R.string.connecting_to_reader),
@@ -412,7 +418,7 @@ private fun ConnectContent(
                 }
             }
 
-            if (state.connectionStatus == ConnectStatus.CONNECTION_FAILED) {
+            if (connectState.connectionStatus == ConnectStatus.CONNECTION_FAILED) {
                 item(key = "connection_actions") {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
@@ -431,7 +437,7 @@ private fun ConnectContent(
                 }
             }
 
-            if (shouldShowEmpty) {
+            if (shouldShowEmptyList) {
                 item(key = "empty_state") {
                     Text(
                         text = stringResource(R.string.no_rfid_devices_found),
@@ -459,7 +465,7 @@ private fun ConnectContent(
         }
     }
 
-    if (state.showBluetoothEnableDialog) {
+    if (connectState.showBluetoothEnableDialog) {
         AlertDialog(
             onDismissRequest = { onEvent(ConnectEvent.BluetoothEnableCancelled) },
             title = { Text(stringResource(R.string.bluetooth_enable_title)) },
@@ -610,7 +616,7 @@ private fun requiredBluetoothPermissions(): Array<String> =
 @Composable
 private fun ConnectScreenPreview() {
     ConnectContent(
-        state = ConnectState(
+        connectState = ConnectState(
             isBluetoothEnabled = true,
             hasBluetoothPermissions = true,
             scanCompleted = true,

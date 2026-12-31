@@ -42,7 +42,7 @@ private val tabDestinations = listOf(
     AppDestination.Home,
     AppDestination.WriteTag,
     AppDestination.ValidateTag,
-    AppDestination.About,
+    AppDestination.LocateTag,
     AppDestination.Settings
 )
 
