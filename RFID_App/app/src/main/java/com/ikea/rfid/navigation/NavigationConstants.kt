@@ -7,6 +7,7 @@ object NavigationConstants {
     const val ABOUT_ROUTE = "about"
     const val LOCATE_TAG_ROUTE = "locate-tag"
     const val SETTINGS_ROUTE = "settings"
+    const val ANTENNA_STRENGTH_ROUTE = "antenna-strength"
     const val CONNECT_ROUTE = "connect"
 
     ////////

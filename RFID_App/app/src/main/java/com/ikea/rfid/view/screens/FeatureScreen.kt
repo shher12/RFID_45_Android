@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,54 +50,6 @@ fun ValidateTagScreen(draft: String, onDraftChanged: (String) -> Unit, onBack: (
 @Composable
 fun LocateTagScreen(onBack: () -> Unit) {
     FeatureScreenContent(titleRes = R.string.locate_tag, onBack = onBack)
-}
-
-@Composable
-fun SettingsScreen(
-    isBottomNavigationScrollable: Boolean,
-    onBottomNavigationScrollableChanged: (Boolean) -> Unit,
-    onBack: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colorResource(R.color.ikeaBackground))
-    ) {
-        ScreenHeader(titleRes = R.string.settings, onBack = onBack)
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            color = colorResource(R.color.ikeaWhite),
-            shape = MaterialTheme.shapes.medium,
-            shadowElevation = 2.dp
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.scrollable_navigation_title),
-                        color = colorResource(R.color.ikeaNavy),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Text(
-                        text = stringResource(R.string.scrollable_navigation_description),
-                        modifier = Modifier.padding(top = 4.dp, end = 8.dp),
-                        color = colorResource(R.color.ikeaSecondaryText),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-                Switch(
-                    checked = isBottomNavigationScrollable,
-                    onCheckedChange = onBottomNavigationScrollableChanged
-                )
-            }
-        }
-    }
 }
 
 @Composable
@@ -190,12 +141,3 @@ private fun WriteTagScreenPreview() {
     WriteTagScreen(draft = "", onDraftChanged = {}, onBack = {})
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun SettingsScreenPreview() {
-    SettingsScreen(
-        isBottomNavigationScrollable = false,
-        onBottomNavigationScrollableChanged = {},
-        onBack = {}
-    )
-}

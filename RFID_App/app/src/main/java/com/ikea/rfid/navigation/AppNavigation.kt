@@ -29,10 +29,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ikea.rfid.R
 import com.ikea.rfid.feature.about.AboutRoute
 import com.ikea.rfid.feature.home.contract.HomeState
+import com.ikea.rfid.feature.setting.AntennaStrengthScreen
 import com.ikea.rfid.view.screens.ConnectScreen
 import com.ikea.rfid.feature.home.HomeScreen
 import com.ikea.rfid.view.screens.LocateTagScreen
-import com.ikea.rfid.view.screens.SettingsScreen
+import com.ikea.rfid.feature.setting.SettingsScreen
 import com.ikea.rfid.view.screens.ValidateTagScreen
 import com.ikea.rfid.view.screens.WriteTagScreen
 
@@ -59,7 +60,11 @@ fun AppNavigation(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
     val currentDestination = AppDestination.entries.firstOrNull { it.route == route }
-        ?: AppDestination.Home
+        ?: if (route == NavigationConstants.ANTENNA_STRENGTH_ROUTE) {
+            AppDestination.Settings
+        } else {
+            AppDestination.Home
+        }
 
     LaunchedEffect(currentDestination) {
         onScreenChanged(currentDestination)
@@ -108,8 +113,14 @@ fun AppNavigation(
                 SettingsScreen(
                     isBottomNavigationScrollable = homeState.isBottomNavigationScrollable,
                     onBottomNavigationScrollableChanged = onBottomNavigationScrollableChanged,
+                    onAntennaStrengthClick = {
+                        navController.navigate(NavigationConstants.ANTENNA_STRENGTH_ROUTE)
+                    },
                     onBack = { onDestinationSelected(AppDestination.Home) }
                 )
+            }
+            composable(NavigationConstants.ANTENNA_STRENGTH_ROUTE) {
+                AntennaStrengthScreen(onBack = { navController.popBackStack() })
             }
             composable(AppDestination.LocateTag.route) {
                 LocateTagScreen(onBack = { onDestinationSelected(AppDestination.Home) })
